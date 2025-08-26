@@ -1,0 +1,8 @@
+type StoreConfig {
+    hideprice_general_active : String
+    hideprice_general_allow_area : String
+    hideprice_general_display_categories : String
+    hideprice_general_displayed_text : String
+    hideprice_general_allow_customer_group : String
+    hideprice_general_display_customer_group : String
+}

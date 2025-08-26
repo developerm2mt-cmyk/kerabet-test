@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ImportPos
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+    <system>
+        <tab id="webkul" translate="label" sortOrder="10">
+            <label>Webkul</label>
+        </tab>
+        <section id="pos_import" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Import POS Data</label>
+            <tab>webkul</tab>
+            <resource>Webkul_ImportPos::config_importpos</resource>
+            <group id="customer" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Customer Import</label>
+                <field id="bunch" translate="label comment" sortOrder="10" type="text" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Bunch Size</label>
+                    <validate>required-entry validate-number validate-range range-1-100</validate>
+                    <comment>Number of customers imported in a single run (From 1 to 100)</comment>
+                </field>
+                <field id="customer_last_index" sortOrder="20" type="hidden" showInDefault="0" showInWebsite="0" showInStore="0">
+                </field>
+                <field id="sync_customers" translate="label" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Start synchronization</label>
+                    <frontend_model>Webkul\ImportPos\Block\System\Config\Form\SyncButton</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

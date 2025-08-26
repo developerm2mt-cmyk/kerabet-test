@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Customer Login</title>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <!-- customer.form.login.extra -->
+            <container name="above.customer.login.container" label="Above Customer Login Container" htmlTag="div" htmlClass="above-login-container" before="customer.login.container">
+                <block class="Magento\Cms\Block\Block" name="content-above-login">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">content-above-login</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="bellow.customer.login.container" label="Bellow Customer Login Container" htmlTag="div" htmlClass="bellow-login-container" after="above.customer.login.container">
+                <block class="Magento\Cms\Block\Block" name="content-bellow-login">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">content-bellow-login</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+		
+		<move element="page.messages" destination="customer_form_login"/>
+		
+		
+		<!-- <referenceContainer name="form.additional.info">
+			<block class="Magento\Framework\View\Element\Template" name="term-login-page" template="Magento_Customer::term.phtml" />
+		</referenceContainer>	 -->
+			
+    </body>
+</page>

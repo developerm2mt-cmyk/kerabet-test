@@ -1,0 +1,104 @@
+Back,Back
+"Delete Scheduled Import","Delete Scheduled Import"
+"Are you sure you want to do this?","Are you sure you want to do this?"
+"Save and Continue Edit","Save and Continue Edit"
+"Save Scheduled Import","Save Scheduled Import"
+Webkul,Webkul
+"Scheduled Import","Scheduled Import"
+"You deleted the scheduled import.","You deleted the scheduled import."
+"We can't find a scheduled import to delete.","We can't find a scheduled import to delete."
+"This scheduled import no longer exists.","This scheduled import no longer exists."
+"Edit Scheduled Import","Edit Scheduled Import"
+"New Scheduled Import","New Scheduled Import"
+"Edit Scheduled Import (%1)","Edit Scheduled Import (%1)"
+"Please correct the data sent.","Please correct the data sent."
+"A total of %1 scheduled import(s) have been deleted.","A total of %1 scheduled import(s) have been deleted."
+"Selected scheduled import(s) are already disabled.","Selected scheduled import(s) are already disabled."
+"No scheduled import(s) are found enabled.","No scheduled import(s) are found enabled."
+"A total of %1 scheduled import(s) have been disabled.","A total of %1 scheduled import(s) have been disabled."
+"You are trying to disable, %1 already disabled scheduled import(s) which can't be disable again.","You are trying to disable, %1 already disabled scheduled import(s) which can't be disable again."
+"Selected scheduled import(s) are already enabled.","Selected scheduled import(s) are already enabled."
+"No scheduled import(s) are found disabled.","No scheduled import(s) are found disabled."
+"A total of %1 scheduled import(s) have been enabled.","A total of %1 scheduled import(s) have been enabled."
+"You are trying to enable, %1 already enabled scheduled import(s) which can't be enable again.","You are trying to enable, %1 already enabled scheduled import(s) which can't be enable again."
+"Scheduled Import Ran.","Scheduled Import Ran."
+"We can't run the scheduled import right now, see error log for details.","We can't run the scheduled import right now, see error log for details."
+"Scheduled import's id not found.","Scheduled import's id not found."
+"This Stores no longer exists.","This Stores no longer exists."
+"You saved the scheduled import.","You saved the scheduled import."
+"Something went wrong while saving the scheduled import.","Something went wrong while saving the scheduled import."
+"Unknown template type","Unknown template type"
+"File has been not created","File has been not created"
+"Something went wrong and the operation failed.","Something went wrong and the operation failed."
+"We can't read the file source because the file name is empty.","We can't read the file source because the file name is empty."
+"Reading import file","Reading import file"
+"We can't read the import file.","We can't read the import file."
+"Save history file content ""%1""","Save history file content ""%1"""
+"Import path %1 not exists","Import path %1 not exists"
+"We can't read the file.","We can't read the file."
+"Unknown file format","Unknown file format"
+"We can't save the file history file.","We can't save the file history file."
+"We were unable to save the cron expression.","We were unable to save the cron expression."
+"Unable to delete the cron task.","Unable to delete the cron task."
+"Could not save the scheduledImport: %1","Could not save the scheduledImport: %1"
+"ScheduledImport with id ""%1"" does not exist.","ScheduledImport with id ""%1"" does not exist."
+"Could not delete the ScheduledImport: %1","Could not delete the ScheduledImport: %1"
+Enabled,Enabled
+Disabled,Disabled
+Daily,Daily
+Weekly,Weekly
+Monthly,Monthly
+Add/Update,Add/Update
+Replace,Replace
+Delete,Delete
+Successful,Successful
+Pending,Pending
+N/A,N/A
+Edit,Edit
+Run,Run
+"Delete ""${ $.$data.name }""","Delete ""${ $.$data.name }"""
+"Are you sure you wan't to delete a ""${ $.$data.name }"" scheduled import?","Are you sure you wan't to delete a ""${ $.$data.name }"" scheduled import?"
+"Start Time","Start Time"
+"Scheduled Import Failed Log Report","Scheduled Import Failed Log Report"
+"Operation name: ","Operation name: "
+"Type: ","Type: "
+Import,Import
+"File history path:","File history path:"
+"Date & Time:","Date & Time:"
+"Log trace:","Log trace:"
+"Please select a time!","Please select a time!"
+"General Information","General Information"
+"Import Settings","Import Settings"
+Name,Name
+Description,Description
+"Explain the purpose of import","Explain the purpose of import"
+"Import Behaviour","Import Behaviour"
+Frequency,Frequency
+"On Error","On Error"
+"Field Separator","Field Separator"
+"Default is: commah (,)","Default is: commah (,)"
+"Multiple Values Separator","Multiple Values Separator"
+"Import File Information","Import File Information"
+"File Directory","File Directory"
+"Use relative path, default is: var/import","Use relative path, default is: var/import"
+"File Name","File Name"
+"default is: product_import.csv","default is: product_import.csv"
+"Images File Directory","Images File Directory"
+"Use relative path, default is: var/import/images","Use relative path, default is: var/import/images"
+"Import Failed Emails","Import Failed Emails"
+"Failed Email Receiver","Failed Email Receiver"
+"Failed Email Sender","Failed Email Sender"
+"Email Template","Email Template"
+"Send Failed Email Copy To","Send Failed Email Copy To"
+"Send Failed Email Copy Method","Send Failed Email Copy Method"
+"Add Scheduled Import","Add Scheduled Import"
+Enable,Enable
+"Are you sure want to enable scheduled import(s) ?","Are you sure want to enable scheduled import(s) ?"
+Disable,Disable
+"Are you sure want to disable scheduled import(s) ?","Are you sure want to disable scheduled import(s) ?"
+"Are you sure want to delete scheduled import(s) ?","Are you sure want to delete scheduled import(s) ?"
+ID,ID
+Status,Status
+"Last Run","Last Run"
+"Last Overcome","Last Overcome"
+"Created At","Created At"

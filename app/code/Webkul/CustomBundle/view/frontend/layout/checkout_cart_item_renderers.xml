@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_CustomBundle
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="checkout_item_price_renderers"/>
+    <head>
+        <css src="Webkul_CustomBundle::css/wkcustomcart.css"/>
+    </head>
+    <body>
+        <referenceBlock name="checkout.cart.item.renderers.bundle">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Webkul_CustomBundle::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

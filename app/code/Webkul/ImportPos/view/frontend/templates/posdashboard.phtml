@@ -1,0 +1,70 @@
+<?php
+    $params = $block->getRequest()->getParams();
+    $url = $query = '';
+    $vars = [];
+    $posCustomer = [];
+
+    if (!empty($params['rurl'])) {
+        $url = $params['rurl'].'.xhtml';
+    }
+
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $customer = $objectManager->create('Magento\Customer\Model\Session');
+
+    if ($customer->isLoggedIn()) {
+        $vars['Codigo'] = $codigo = $customer->getCustomer()->getData('client_code');
+        $vars['RUC'] = $ruc = $customer->getCustomer()->getData('ruc');
+        $vars['Email'] = $email = $customer->getCustomer()->getData('email');
+
+        if (!empty($codigo) && !empty($ruc) && !empty($email)) {
+            $posCustomerModel = $objectManager->create('Webkul\ImportPos\Model\PosCustomer');
+            $posCustomer = $posCustomerModel->getCustomerByInfo($email, $ruc, $codigo);
+            
+            if (isset($posCustomer[0])) {
+                $posCustomer = $posCustomer[0];
+            }
+        }
+    }
+
+    if (!empty($params['params'])) {
+        $keys = explode(',', $params['params']);
+        foreach ($keys as $key) {
+            $key = str_replace("'", '', $key);
+            $column = str_replace('=?', '', $key);
+
+            if (!empty($posCustomer[$column])) {
+                $key = str_replace('?', $posCustomer[$column], $key);
+            } elseif (!empty($vars[$column])) {
+                $key = str_replace('?', $vars[$column], $key);
+            } else {
+                $key = str_replace('?', '', $key);
+            }
+
+            $query .= '&'.$key;
+        }
+        $query = ltrim($query, '&');
+    }
+
+    if (!empty($query)) {
+        $url .= '?'.$query;
+    }
+?>
+<iframe src="<?= $url ?>"
+    frameborder="0"
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+    style="width: 100%;
+    border: none;
+    height: 100%;
+    min-height: 570px"
+    >
+</iframe>
+<style>
+.importpos-index-index .columns>.container {
+    width: 100% !important;
+    max-width: 100%;
+}
+.importpos-index-index .columns>.container .row>.col-lg-12 {
+    padding-left: 0;
+    padding-right: 0;
+}
+</style>

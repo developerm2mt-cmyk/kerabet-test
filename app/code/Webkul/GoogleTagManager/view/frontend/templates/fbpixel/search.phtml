@@ -1,0 +1,20 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$helper = $block->getHelper();
+$pixel_id = $helper->getPixelId();
+
+if ($pixel_id && $helper->getConfigValue('search')): ?>
+    <script>
+        fbq('track', 'Search', {
+            query: '<?= $escaper->escapeHtml($block->getSearchQuery()); ?>'
+        });
+    </script>
+<?php endif;

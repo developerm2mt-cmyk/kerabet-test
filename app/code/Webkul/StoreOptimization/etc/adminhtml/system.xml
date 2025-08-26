@@ -1,0 +1,90 @@
+<!-- /**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_StoreOptimization
+ * @author    Webkul Software Private Limited
+ * @copyright Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+      <tab id="webkul" translate="label" sortOrder="10" class="wk-config-tab-class">
+            <label>Webkul</label>
+        </tab>
+        <section id="wkoptimization" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Store Optimization Settings</label>
+            <!-- Assign section to tab -->
+            <tab>webkul</tab>
+            <resource>Webkul_StoreOptimization::settings</resource>
+            <group id="image_optimization" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Image Optimization Settings</label>
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled Image Optimization</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="type" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Compression Type</label>
+                    <depends>
+                        <field id="active">1</field>
+                    </depends>
+                    <source_model>Webkul\StoreOptimization\Model\Config\Source\Type</source_model>
+                    <comment>choose between webp and jpeg compression to compress images so that page size and page load times can be improved. Note webp is not supported on safari yet</comment>
+                </field>
+                <field id="quality" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enter Compressed Image Quality</label>
+                    <validate>required-entry validate-digits validate-not-negative-number validate-digits-range digits-range-40-100</validate>
+                    <comment>determine the image quality after compression, image quality should be a number from 40 to 100</comment>
+                </field>
+                <field id="encoding" translate="label comment" type="select" sortOrder="26" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Encoding Type</label>
+                    <comment>auto checks both lossy and lossless and choose the smallest</comment>
+                    <source_model>Webkul\StoreOptimization\Model\Config\Source\EncodingType</source_model>
+                </field>                
+            </group>
+            <group id="defer_js" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Defer Load Js Settings</label>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Defer Loading</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enabling this will load your blocking js code in the bottom of the page so that page content can load without any blocking</comment>
+                </field>
+            </group>
+            <group id="infinite_scroll" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Infinite Scroller</label>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Infinite Scroller</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable infinite scroller for product list pages</comment>
+                </field>
+            </group>
+
+            <group id="lazyload" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Image Lazy Loader</label>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Image Lazy Load</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enables image lazy loading on list pages</comment>
+                </field>
+            </group>
+
+            <group id="cache_warmer" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Warm-up Cache</label>
+                <field id="active" translate="label comment" type="button" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label></label>
+                    <frontend_model>Webkul\StoreOptimization\Block\Adminhtml\System\Config\Button</frontend_model>
+                    <comment>Warms-up the cache so that customers can have smooth experience</comment>
+                </field>
+            </group>
+            <group id="webkul_supportlinks" translate="label" type="text" sortOrder="700" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Support Links</label>
+                <field id="author" translate="label" type="note" sortOrder="1" showInDefault="1" showInWebsite="1"
+                    showInStore="1">
+                    <label></label>
+                    <frontend_model>Webkul\StoreOptimization\Block\Adminhtml\System\Config\ModuleInfo</frontend_model>
+                </field>
+            </group>            
+        </section>
+    </system>
+</config>

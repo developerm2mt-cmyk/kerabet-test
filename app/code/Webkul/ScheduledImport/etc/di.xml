@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ScheduledImport
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Webkul\ScheduledImport\Api\ScheduledImportRepositoryInterface" type="Webkul\ScheduledImport\Model\ScheduledImportRepository"/>
+    <preference for="Webkul\ScheduledImport\Api\Data\ScheduledImportInterface" type="Webkul\ScheduledImport\Model\ScheduledImport"/>
+    <preference for="Webkul\ScheduledImport\Api\Data\ScheduledImportSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+
+    <virtualType name="Webkul\ScheduledImport\Model\ResourceModel\ScheduledImport\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+				<arguments>
+						<argument name="mainTable" xsi:type="string">webkul_scheduledimport_import</argument>
+						<argument name="resourceModel" xsi:type="string">Webkul\ScheduledImport\Model\ResourceModel\ScheduledImport\Collection</argument>
+				</arguments>
+		</virtualType>
+
+		<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+				<arguments>
+						<argument name="collections" xsi:type="array">
+								<item name="scheduledimport_import_listing_data_source" xsi:type="string">Webkul\ScheduledImport\Model\ResourceModel\ScheduledImport\Grid\Collection</item>
+						</argument>
+				</arguments>
+		</type>
+
+    <preference for="Magento\CatalogImportExport\Model\Import\Product" type="Webkul\ScheduledImport\Model\CatalogImportExport\Import\Product" />
+    <preference for="Magento\CatalogImportExport\Model\Import\Product\Validator" type="Webkul\ScheduledImport\Model\CatalogImportExport\Import\Product\Validator" />
+    <preference for="Magento\Framework\Mail\Template\TransportBuilder" type="Webkul\ScheduledImport\Model\Mail\TransportBuilder" />
+	<!-- to fix counting error and to overcome the time completion issue -->
+	<preference for="Magento\AdvancedPricingImportExport\Model\Import\AdvancedPricing" type="Webkul\ScheduledImport\Model\AdvancedPricingImportExport\Import\AdvancedPricing" />
+</config>

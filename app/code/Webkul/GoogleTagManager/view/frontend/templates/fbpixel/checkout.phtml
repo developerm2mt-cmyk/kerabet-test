@@ -1,0 +1,40 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$helper = $block->getHelper();
+$pixel_id = $helper->getPixelId();
+
+if ($pixel_id && $helper->getConfigValue('initiatecheckout')):
+    $qoute = $block->getQuote();
+    $total = $qoute->getBaseGrandTotal();
+    $items = $qoute->getAllVisibleItems();
+    $currency = $qoute->getCurrency()->getBaseCurrencyCode();
+    $sku = [];
+    $name = [];
+    foreach ($items as $item) {
+        $sku[] = $item->getSku();
+        $name[] = $item->getName();
+    }
+    $product_sku = $helper->arryToContentIdString($sku);
+    $contentName = $helper->arryToContentIdString($name);
+    $categoryNames = $helper->getCartProductsCat($sku);
+    ?>
+    <script>
+        fbq('track', 'InitiateCheckout',{
+            content_type: 'product',
+            content_name: '<?= /* @noEscape */ $contentName; ?>',
+            content_category: '<?= /* @noEscape */ $categoryNames; ?>',
+            content_ids: [<?= /* @noEscape */ $product_sku; ?>],
+            value: <?= /* @noEscape */ $total; ?>,
+            currency: '<?= /* @noEscape */ $currency; ?>',
+            num_items: <?= /* @noEscape */ count($sku); ?>
+        });
+    </script>
+<?php endif;

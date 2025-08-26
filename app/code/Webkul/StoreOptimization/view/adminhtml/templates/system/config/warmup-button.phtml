@@ -1,0 +1,46 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_StoreOptimization
+ * @author    Webkul Software Private Limited
+ * @copyright Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+
+<?=$block->getButtonHtml()?>
+    <button id="refresh-warmup-log" title="<?=
+         /*@noEscape*/ __("Refresh Warmup Log"); ?>" type="button" 
+         class="action-default scalable" data-ui-id="widget-button-0">
+        <span><?= /*@noEscape*/ __("Refresh Warmup Log"); ?></span>
+    </button>
+<?php if (strlen($block->getWarmupLog()) > 0) { ?>
+    <button id="clear-warmup-log" title="<?=
+         /*@noEscape*/ __("Clear Warmup Log"); ?>" type="button" 
+         class="action-default scalable" data-ui-id="widget-button-0">
+        <span><?= /*@noEscape*/ __("Clear Warmup Log"); ?></span>
+    </button>
+    <div class="ping-log-container">
+        <div class="log-records" style="margin-top:10px;font-weight:bold"></div>
+        <pre class="ping-log" style="overflow-wrap: anywhere;
+        max-width: 1200px;
+        height: 400px;
+        overflow: scroll;
+        line-height: 30px;
+        background: #333;
+        color: #f2f2f2;"><?= $block->escapeHtml($block->getWarmupLog()); ?></pre>
+    </div>
+<?php } ?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Webkul_StoreOptimization/js/warmupcache": {
+            "warmupurl": "<?=$block->escapeUrl($block->getWarmUpUrl())?>",
+            "clearwarmupurl": "<?=$block->escapeUrl($block->getClearWarmUpLogUrl())?>",
+            "refreshwarmupurl": "<?=$block->escapeUrl($block->getRefreshWarmUpLogUrl())?>"
+        }    
+    }
+}
+</script>

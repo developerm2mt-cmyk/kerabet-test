@@ -1,0 +1,15 @@
+<li class="myaccount-custom-info-link" style="max-width:30%;display: none;" data-bind="scope: 'section'">
+    <a style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;display: none;" href="javascript:void(0);"><!-- ko if: (customsection().status) -->
+        <!--<span data-bind="text: customsection().posname" style="display: none"></span>--> <!-- /ko --></a>
+</li> <script type="text/x-magento-init">
+    {
+    	"*": {
+        	"Magento_Ui/js/core/app": {
+            	"components": {
+                	"section": {
+                    	"component": "Webkul_ImportPos/js/section"
+                	}
+            	}
+        	}
+    	}
+    }</script>

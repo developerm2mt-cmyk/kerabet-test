@@ -1,0 +1,29 @@
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul 
+ * @package   Webkul_ShowPriceAfterLogin
+ * @author    Webkul Software Private Limited
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<?php
+$data = $block->getWishListData();
+// phpcs:disable
+?>
+
+<script type="text/x-magento-init">
+    {
+        "body": {
+            "Webkul_ShowPriceAfterLogin/js/list": <?=/*@noEscape*/ $data ?>
+        }
+    }
+</script>
+<?php 
+// phpcs:enable
+?>
+
+
+

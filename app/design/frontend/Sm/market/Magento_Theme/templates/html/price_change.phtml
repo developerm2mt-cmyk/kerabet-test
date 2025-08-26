@@ -1,0 +1,14 @@
+<script type="text/javascript">
+    require(['jquery'], function($) {
+        $(document).ready(function () {
+            const interval = setInterval(function () {
+                if ($(".radio.product.bundle.option.change-container-classname").length){
+                    setTimeout(function () {
+                        $(".radio.product.bundle.option.change-container-classname").trigger('click');
+                    }, 2000);
+                    clearInterval(interval);
+                }
+            });
+        });
+    });
+</script>

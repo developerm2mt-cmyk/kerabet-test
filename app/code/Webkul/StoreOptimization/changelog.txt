@@ -1,0 +1,41 @@
+Legend
+
++ Features
+- Bugs
+
+-------------------------------- Version 4.0.3 --------------------------------------
+    + compatible with magento 2.4.6
+    - Fix bugs
+
+-------------------------------- Version 4.0.2 --------------------------------------
+    - image responsive pixels feature removed
+    - magnifier not showing on product view page issue fixed
+    - png image transparent background issue fixed
+    + admin can set compression quality from admin configuration
+    + admin can set encoding of image lossy, lossless or auto
+    + admin now can cache all the public pages of his site using cache warm-up feature
+    + compatible with magento 2.4.3
+
+-------------------------------- Version 4.0.1 --------------------------------------
+    - Fixed infinite scroll issue.
+    - Fixed Image responsiveness issue.
+    + Now product Image make responsive as per the responsive pixels.
+
+-------------------------------- Version 4.0.0 --------------------------------------
+    + Compatible with Magento 2.4.x
+
+-------------------------------- Version 3.0.1-p1 --------------------------------------
+    - Fixed issue with defer load js setting on ajax requests
+    
+-------------------------------- Version 3.0.1 --------------------------------------
+    + .jpeg image format on frontend for compression added
+    + image lazy loading added
+    + infinite scroller added
+
+-------------------------------- Version 3.0.0 --------------------------------------
+    + compatible with Magento 2.3.x
+    + makes website performance and rating better
+    + admin can enable .webp image format on frontend for compressed image loading
+    + enbling .webp image format will improve frontend product and category page performance
+    + admin can enable srcset attribute of image tag for responsive image loading
+    + admin can enable defer js loading for non blocking js

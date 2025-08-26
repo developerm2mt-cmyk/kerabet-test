@@ -1,0 +1,20 @@
+.bundle-info > .product-details > strong.product.name {
+    display: none !important;
+  }
+  
+  .bundle-info > .product-details > .stock.available {
+    display: none !important;
+  }
+  
+  .field.qty.qty-holder {
+    display: none !important;
+  }
+  
+  .bundle-options-wrapper>.product-options-wrapper>.fieldset > p.required{
+    display: none !important;
+  }
+  
+  .bundle-info > .amlabel-position-wrapper{
+   display: none !important;
+  }
+  

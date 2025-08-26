@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_CustomBundle
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    
+    <preference for="Magento\Framework\Pricing\Amount\Base" type="Webkul\CustomBundle\Framework\Pricing\Amount\Base" />
+
+    <type name="Magento\Bundle\Block\Catalog\Product\View\Type\Bundle\Option">
+        <plugin name="webkul_CustomBundle_Option" type="Webkul\CustomBundle\Plugin\Option" sortOrder="10" disabled="false"  />
+    </type>
+
+    <type name="\Magento\Bundle\Pricing\Render\FinalPriceBox">
+        <plugin name="webkul_CustomBundle_FinalPriceBox" type="Webkul\CustomBundle\Plugin\FinalPricePlugin" />
+    </type>
+    
+</config>

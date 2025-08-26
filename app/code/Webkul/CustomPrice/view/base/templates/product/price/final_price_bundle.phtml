@@ -1,0 +1,105 @@
+<?php
+ /**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_CustomPrice
+ * @author    Webkul
+ * @copyright Copyright(c)Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+<?php
+$productId = $block->getSaleableItem()->getId();
+$wkBundleBlock = $block->getLayout()->createBlock(\Webkul\CustomBundle\Block\Bundle::class);
+$getMaxQty = $wkBundleBlock->getBundleOptionDetail($productId);
+
+$idSuffix = $block->getIdSuffix() ? $block->getIdSuffix() : '';
+/** @var \Magento\Bundle\Pricing\Render\FinalPriceBox $block */
+
+/** @var \Magento\Bundle\Pricing\Price\FinalPrice $finalPriceModel */
+$finalPriceModel = $block->getPrice();
+$minimalPrice = $finalPriceModel->getMinimalPrice();
+$maximalPrice = $finalPriceModel->getMaximalPrice();
+
+$finalValue = $orginalVaue = $maximalPrice->getValue();
+if ($getMaxQty) {
+    $finalValue =  $orginalVaue / $getMaxQty;
+}
+$maximalPrice->setValue($finalValue);
+
+/** ex: \Magento\Bundle\Pricing\Price\BundleRegularPrice */
+/** @var \Magento\Framework\Pricing\Price\PriceInterface $regularPriceModel */
+$regularPriceModel = $block->getPriceType('regular_price');
+$maximalRegularPrice = $regularPriceModel->getMaximalPrice();
+$minimalRegularPrice = $regularPriceModel->getMinimalPrice();
+$regularPriceAttributes = [
+    'display_label'     => __('Regular Price'),
+    'price_id'          => $block->getPriceId('old-price-' . $idSuffix),
+    'include_container' => true,
+    'skip_adjustments'  => true
+];
+$renderMinimalRegularPrice = $block->renderAmount($minimalRegularPrice, $regularPriceAttributes);
+$productId = $block->getSaleableItem()->getId();
+$helper = $this->helper('Webkul\CustomPrice\Helper\Data');
+$priceList = 0;
+$priceList = $helper->getPriceList($productId);
+$tierPricesBundle = $helper->getTierPricesBundle($productId);
+?>
+<span class="price-label bund"><?= /* @noEscape */ __("Precio Lista"); ?></span>
+<span class="price-list" ><?= /* @noEscape */ $priceList ?></span><br>
+<?php if ($block->getSaleableItem()->getPriceView()) : ?>
+    <p class="minimal-price">
+        <?= /* @noEscape */ $block->renderAmount($minimalPrice, [
+            'display_label'     => __('As low as'),
+            'price_id'          => $block->getPriceId('from-'),
+            'include_container' => true
+        ]); ?>
+        <?php if ($minimalPrice < $minimalRegularPrice) : ?>
+            <span class="old-price">
+                <?= /* @noEscape */ $renderMinimalRegularPrice ?>
+            </span>
+        <?php endif ?>
+    </p>
+<?php else : ?>
+    <?php if ($block->showRangePrice()) : ?>
+        <p class="price-from">
+            <?= /* @noEscape */ $block->renderAmount($minimalPrice, [
+                'display_label'     => __('To'),
+                'price_id'          => $block->getPriceId('from-'),
+                'price_type'        => 'minPrice',
+                'include_container' => true
+            ]); ?>
+            <?php if ($tierPricesBundle['is_max']) { ?>
+                <span class="old-price cus">
+                    <?= /* @noEscape */ $tierPricesBundle['max'];?>
+                </span>
+            <?php } ?>
+        </p><br>
+        <p class="price-to">
+            <?= /* @noEscape */ $block->renderAmount($maximalPrice, [
+                'display_label'     => __('From'),
+                'price_id'          => $block->getPriceId('to-'),
+                'price_type'        => 'maxPrice',
+                'include_container' => true
+            ]); ?>
+            <!-- Removed maximalRegularPrice block -->
+            <?php if ($tierPricesBundle['is_min']) { ?>
+                <span class="old-price cus">
+                    <?= /* @noEscape */ $tierPricesBundle['min'];?>
+                </span>
+            <?php }?>
+        </p>
+        </p>
+    <?php else : ?>
+        <?= /* @noEscape */ $block->renderAmount($minimalPrice, [
+            'price_id'          => $block->getPriceId('product-price-'),
+            'include_container' => true
+        ]); ?>
+        <?php if ($minimalPrice < $minimalRegularPrice) : ?>
+            <span class="old-price">
+                <?= /* @noEscape */ $renderMinimalRegularPrice ?>
+            </span>
+        <?php endif ?>
+    <?php endif ?>
+<?php endif ?>

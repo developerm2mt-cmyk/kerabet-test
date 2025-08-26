@@ -1,0 +1,45 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ImportPos
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+<div class="pp-buttons-container">
+    <button id="sync_customer_button" onclick="return false;">
+        <span><?= $block->escapeHtml($block->getButtonLabel()); ?></span>
+    </button>
+    <p class="note">
+        <span>
+            <?= $block->escapeHtml(__("Don't close and reload page during synchronization")) ?>
+        </span>
+    </p>
+    <p id="sync_customer_status"></p>
+    <p id="sync_customer_status_info"></p>
+</div>
+<?php
+    $data = json_encode(
+        [
+            "ajaxUrl"        => $block->getAjaxUrl(),
+            "checkButton"    => '#sync_customer_button',
+            'configForm'     => '#config-edit-form',
+            'statusElement'  => '#sync_customer_status',
+            'thresholdField' => '#pos_import_customer_bunch',
+            'statusInfoElement' => "#sync_customer_status_info",
+            'lastId'         => $block->getLastCustomerId()
+        ]
+    );
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Webkul_ImportPos/js/action/sync": <?= /* @noEscape */ $data; ?>
+        }
+    }
+</script>
+
+

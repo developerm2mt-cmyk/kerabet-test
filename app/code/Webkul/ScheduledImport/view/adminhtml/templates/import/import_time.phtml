@@ -1,0 +1,78 @@
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ScheduledImport
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+
+<?php
+$startTime = null;
+$formData = $block->getFormData();
+if ($formData) {
+    $startTime = $formData->getStartTime();
+    if ($startTime) {
+        $startTime = date('H:i:s', strtotime($startTime));
+    }
+}
+?>
+<div class="admin__fieldset">
+<div class="admin__field _required">
+    <div class="admin__field-label">
+        <label><span class="required-span"><?= /** @NoEscape */ __('Start Time')?></span></label>
+    </div>
+
+    <div class="admin__field-control">
+        <input
+            type="text"
+            readOnly
+            class="admin__control-text timepicker-start"
+            id="timepicker-start"
+            name="start_time"
+            value="<?= /** @NoEscape */ $startTime ?>"
+            data-form-part="scheduledimport_import_form" />
+
+
+    </div>
+</div>
+</div>
+
+<div class="clear-float"></div>
+<div class="padding-15"></div>
+
+<script type="text/javascript">
+    require([
+        'jquery',
+        'jquery/validate',
+        'mage/calendar'
+    ], function ($) {
+        'use strict';
+
+        $(document).ready(function () {
+            $(".timepicker-start").timepicker({
+                'timeFormat': 'HH:mm:ss',
+                'showButtonPanel': true,
+                'showOn': "button",
+                'buttonImage': null,
+                'buttonImageOnly': null,
+                'buttonText': ''
+            }).change(function () {
+                $("#timepicker-start").attr('value', $(this).val());
+            });
+
+            $.validator.addMethod(
+                'timepicker-start', function (value) {
+                    if (value) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }, $.mage.__('Please select a time!')
+            );
+        });
+    });
+</script>

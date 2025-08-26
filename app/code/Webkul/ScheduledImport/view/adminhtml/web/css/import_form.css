@@ -1,0 +1,42 @@
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ScheduledImport
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+.admin__field > .admin__field-label {
+    width: calc( (100%) * 0.25 - 30px );
+    float: left;
+    margin-left: 7px;
+}
+
+.admin__field > .admin__field-control {
+    width: calc( (100%) * 0.5 - 15px );
+    float: left;
+    margin-left: 30px;
+}
+
+.admin__field-label label {
+    cursor: pointer;
+}
+
+.clear-float {
+    clear: both!important;
+}
+
+.padding-15 {
+    padding: 15px!important;
+}
+
+.required-span {
+    position: relative;
+    margin-top: -20px;
+}
+
+#timepicker-start-error {
+    width: 150px;
+}

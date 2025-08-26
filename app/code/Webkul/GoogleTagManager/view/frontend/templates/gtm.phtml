@@ -1,0 +1,28 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+/** @var \Webkul\GoogleTagManager\Block\TagManagerCode $block */
+$gtmAccountId = $block->getAccountId();
+
+if (!empty($gtmAccountId)) { ?>
+    <!-- GOOGLE TAG MANAGER -->
+    <script type="text/x-magento-init">
+    {
+        "*": {
+            "Webkul_GoogleTagManager/js/gtm": {
+                "currentWebsite": <?= (int)$block->getCurrentWebsiteId() ?>,
+                "gtmAccountId": "<?= $escaper->escapeHtml($gtmAccountId) ?>"
+            }
+        }
+    }
+    </script>
+    <!-- END GOOGLE TAG MANAGER -->
+    <?php
+}

@@ -1,0 +1,8 @@
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$urlInterface = $objectManager->get(\Magento\Framework\UrlInterface::class);
+$currentUrl = $urlInterface->getCurrentUrl();
+$encodedUrl = base64_encode($currentUrl); // Encode URL
+?>
+<li class="myaccount-link"><a href="<?php echo $urlInterface->getUrl('customer/account/login', ['referer' => $encodedUrl,'_use_rewrite' => true]); ?>"
+                              title="<?php echo __('My Account') ?>"><?php echo __('My Account') ?></a></li>

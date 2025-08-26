@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- /**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="customer_register_success">
+        <observer name="wk_fbpixel_customer_register" instance="Webkul\GoogleTagManager\Observer\AfterRegister" />
+    </event>
+    <event name="checkout_cart_product_add_after">
+        <observer name="wk_fbpixel_quote_add_item" instance="Webkul\GoogleTagManager\Observer\SalesQuoteAddItem" />
+    </event>
+    <event name="sales_quote_remove_item">
+        <observer name="wk_gtm_quote_remove_item" instance="Webkul\GoogleTagManager\Observer\SalesQuoteRemoveItem" />
+    </event>
+    <event name="wishlist_add_product">
+       <observer name="wk_fbpixel_wishlist_add_item" instance="Webkul\GoogleTagManager\Observer\Wishlistproduct" />
+   </event>
+</config>

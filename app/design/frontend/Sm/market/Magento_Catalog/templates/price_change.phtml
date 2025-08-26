@@ -1,0 +1,19 @@
+<h1>Hello Meet</h1>
+<script type="text/javascript">
+    require(['jquery'], function($) {
+        $(document).ready(function () {
+            console.log("jquery load");
+            const interval = setInterval(function () {
+                console.log("interval call");
+                if ($(".radio.product.bundle.option.change-container-classname").length){
+                    console.log("length find");
+                    setTimeout(function () {
+                        console.log("timeout call");
+                        $(".radio.product.bundle.option.change-container-classname").trigger('click');
+                    }, 5000);
+                    clearInterval(interval);
+                }
+            });
+        });
+    });
+</script>

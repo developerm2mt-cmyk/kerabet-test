@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <script src="Webkul_GoogleTagManager::js/pixel_core.js"/>
+    </head>
+    <body>
+        <!-- Remove Magento_GoogleAnalytics -->
+        <referenceBlock name="google_analytics" remove="true" />
+        <referenceContainer name="head.additional">
+            <block class="Webkul\GoogleTagManager\Block\TagManagerCode" name="gtm_code" as="gtm_code" template="Webkul_GoogleTagManager::gtm.phtml" ifconfig="google_tag_manager/general_settings/active" />
+        </referenceContainer>
+        <referenceContainer name="after.body.start">
+            <block class="Webkul\GoogleTagManager\Block\TagManagerCode" ifconfig="google_tag_manager/general_settings/active" name="gtm_iframe" template="Webkul_GoogleTagManager::iframe.phtml" />
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Webkul\GoogleTagManager\Block\FbPixel\Pixel" name="wk_fb_pixel" template="Webkul_GoogleTagManager::fbpixel/pixel.phtml" before="-"/>
+            <block class="Magento\Framework\View\Element\Template" name="gtm_cartevents" template="Webkul_GoogleTagManager::cartevents.phtml" before="-"/>
+        </referenceContainer>
+    </body>
+</page>

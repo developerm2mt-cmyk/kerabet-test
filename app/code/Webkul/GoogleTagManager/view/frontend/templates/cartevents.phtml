@@ -1,0 +1,21 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+$form_data['url'] = $block->getUrl(
+    'googletagmanager/productinfo/index',
+    ['_secure' => $block->getRequest()->isSecure()]
+);
+?>
+<script  type="text/x-magento-init">
+    {
+        "*":{
+            "productDetails": <?= /* @noEscape */ json_encode($form_data); ?>
+        }
+    }
+</script>

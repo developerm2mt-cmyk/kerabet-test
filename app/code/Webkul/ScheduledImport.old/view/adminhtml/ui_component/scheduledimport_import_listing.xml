@@ -1,0 +1,188 @@
+<?xml version="1.0" ?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ScheduledImport
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+		<argument name="data" xsi:type="array">
+				<item name="js_config" xsi:type="array">
+						<item name="provider" xsi:type="string">scheduledimport_import_listing.scheduledimport_import_listing_data_source</item>
+				</item>
+		</argument>
+
+		<settings>
+				<spinner>webkul_scheduledimport_import_columns</spinner>
+				<deps>
+						<dep>scheduledimport_import_listing.scheduledimport_import_listing_data_source</dep>
+				</deps>
+				<buttons>
+						<button name="add">
+								<url path="*/*/new"/>
+								<class>primary</class>
+								<label translate="true">Add Scheduled Import</label>
+						</button>
+				</buttons>
+		</settings>
+
+		<dataSource component="Magento_Ui/js/grid/provider" name="scheduledimport_import_listing_data_source">
+				<settings>
+						<updateUrl path="mui/index/render"/>
+				</settings>
+				<aclResource>Webkul_ScheduledImport::scheduled_import</aclResource>
+				<dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="scheduledimport_import_listing_data_source">
+						<settings>
+								<requestFieldName>id</requestFieldName>
+								<primaryFieldName>entity_id</primaryFieldName>
+						</settings>
+				</dataProvider>
+		</dataSource>
+
+		<listingToolbar name="listing_top">
+				<bookmark name="bookmarks"/>
+				<columnsControls name="columns_controls"/>
+				<filters name="listing_filters"/>
+				<paging name="listing_paging"/>
+		</listingToolbar>
+
+		<massaction name="listing_massaction">
+        <argument name="data" xsi:type="array">
+            <item name="config" xsi:type="array">
+                <item name="selectProvider" xsi:type="string">scheduledimport_import_listing.scheduledimport_import_listing.webkul_scheduledimport_import_columns.ids</item>
+                <item name="indexField" xsi:type="string">entity_id</item>
+            </item>
+        </argument>
+
+        <action name="enable">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="type" xsi:type="string">enable</item>
+                    <item name="label" xsi:type="string" translate="true">Enable</item>
+                    <item name="url" xsi:type="url" path="scheduledimport/import/massenable"/>
+                    <item name="confirm" xsi:type="array">
+                        <item name="title" xsi:type="string" translate="true">Enable</item>
+                        <item name="message" xsi:type="string" translate="true">Are you sure want to enable scheduled import(s) ?</item>
+                    </item>
+                </item>
+            </argument>
+        </action>
+
+        <action name="disable">
+						<argument name="data" xsi:type="array">
+								<item name="config" xsi:type="array">
+										<item name="type" xsi:type="string">disable</item>
+										<item name="label" xsi:type="string" translate="true">Disable</item>
+										<item name="url" xsi:type="url" path="scheduledimport/import/massdisable"/>
+										<item name="confirm" xsi:type="array">
+												<item name="title" xsi:type="string" translate="true">Disable</item>
+												<item name="message" xsi:type="string" translate="true">Are you sure want to disable scheduled import(s) ?</item>
+										</item>
+								</item>
+						</argument>
+        </action>
+
+        <action name="delete">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="type" xsi:type="string">delete</item>
+                    <item name="label" xsi:type="string" translate="true">Delete</item>
+                    <item name="url" xsi:type="url" path="scheduledimport/import/massdelete"/>
+                    <item name="confirm" xsi:type="array">
+                        <item name="title" xsi:type="string" translate="true">Delete</item>
+                        <item name="message" xsi:type="string" translate="true">Are you sure want to delete scheduled import(s) ?</item>
+                    </item>
+                </item>
+            </argument>
+        </action>
+    </massaction>
+
+		<columns name="webkul_scheduledimport_import_columns">
+				<selectionsColumn name="ids">
+						<settings>
+								<indexField>entity_id</indexField>
+						</settings>
+				</selectionsColumn>
+
+				<column name="entity_id">
+						<settings>
+								<filter>textRange</filter>
+								<sorting>desc</sorting>
+								<label translate="true">ID</label>
+						</settings>
+				</column>
+
+				<column name="name">
+						<settings>
+								<filter>text</filter>
+								<label translate="true">Name</label>
+						</settings>
+				</column>
+
+				<column name="status" class="Webkul\ScheduledImport\Ui\Component\Listing\Columns\EnableDisable">
+						<settings>
+								<options class="Webkul\ScheduledImport\Ui\Component\Listing\Options\EnableDisable"/>
+								<filter>select</filter>
+								<dataType>select</dataType>
+								<label translate="true">Status</label>
+						</settings>
+				</column>
+
+				<column name="behavior" class="Webkul\ScheduledImport\Ui\Component\Listing\Columns\ImportBehaviour">
+						<settings>
+								<options class="Webkul\ScheduledImport\Ui\Component\Listing\Options\ImportBehaviour"/>
+								<filter>select</filter>
+								<dataType>select</dataType>
+								<label translate="true">Import Behaviour</label>
+						</settings>
+				</column>
+
+				<column name="last_run_date" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+						<settings>
+								<filter>dateRange</filter>
+								<dataType>date</dataType>
+								<label translate="true">Last Run</label>
+						</settings>
+				</column>
+
+				<column name="freq" class="Webkul\ScheduledImport\Ui\Component\Listing\Columns\Frequency">
+						<settings>
+								<options class="Webkul\ScheduledImport\Ui\Component\Listing\Options\Frequency"/>
+								<filter>select</filter>
+								<dataType>select</dataType>
+								<label translate="true">Frequency</label>
+						</settings>
+				</column>
+
+				<column name="is_success" class="Webkul\ScheduledImport\Ui\Component\Listing\Columns\LastOvercome">
+						<settings>
+								<options class="Webkul\ScheduledImport\Ui\Component\Listing\Options\LastOvercome"/>
+								<filter>select</filter>
+								<dataType>select</dataType>
+								<label translate="true">Last Overcome</label>
+						</settings>
+				</column>
+
+				<column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+      			<settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+    				    <label translate="true">Created At</label>
+      			</settings>
+    		</column>
+
+				<actionsColumn class="Webkul\ScheduledImport\Ui\Component\Listing\Columns\ScheduledImportAction" name="actions">
+						<settings>
+								<indexField>entity_id</indexField>
+								<resizeEnabled>false</resizeEnabled>
+								<resizeDefaultWidth>107</resizeDefaultWidth>
+						</settings>
+				</actionsColumn>
+		</columns>
+</listing>

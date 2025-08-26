@@ -1,0 +1,103 @@
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<div 
+    id="custom-plc-cdn"
+    x-data="productCarouselLoader"
+    x-init="loadContent()"
+></div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('productCarouselLoader', () => ({
+        html: '',
+        loadContent() {
+            const delay = Math.floor(Math.random() * 3000) + 5000;
+
+            setTimeout(() => {
+                fetch('http://localhost/alessa/listingtabs/ajax/custom', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        title: '',
+                        type_show: 'slider',
+                        type_listing: 'all',
+                        display_countdown: 1,
+                        under_price: 5,
+                        type_filter: 'categories',
+                        field_tabs: '',
+                        category_select: '',
+                        category_tabs: '4128',
+                        order_by: 'created_at',
+                        order_dir: 'DESC',
+                        limitation: 10,
+                        attribute: 'es_carrusel_1'
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = data.html;
+
+                        // Inject styles
+                        tempDiv.querySelectorAll('style').forEach(style => {
+                            document.head.appendChild(style.cloneNode(true));
+                            style.remove();
+                        });
+
+                        // Extract and store <script> tags
+                        const scripts = tempDiv.querySelectorAll('script');
+                        scripts.forEach(s => s.remove());
+
+                        // Inject cleaned HTML
+                        this.$el.innerHTML = tempDiv.innerHTML;
+
+                        // Re-run scripts
+                        scripts.forEach(oldScript => {
+                            const newScript = document.createElement('script');
+                            if (oldScript.src) {
+                                newScript.src = oldScript.src;
+                                newScript.defer = true;
+                            } else {
+                                newScript.textContent = oldScript.textContent;
+                            }
+                            document.body.appendChild(newScript);
+                        });
+
+                        // Re-dispatch for Magento
+                        document.dispatchEvent(new Event('contentUpdated'));
+
+                        // Show actual content
+                        document.querySelectorAll('.sm-listing-tabs.ltabs-loading-first *')
+                            .forEach(el => {
+                                el.style.display = 'block';
+                                el.style.opacity = '1';
+                            });
+
+                        // Hide loader
+                        document.querySelectorAll('.sm-listing-tabs.ltabs-loading-first .ltabs-loading-css *')
+                            .forEach(el => {
+                                el.style.display = 'none';
+                                el.style.opacity = '0';
+                            });
+
+                        // ???? Run SM initialization JS manually
+                        if (typeof window.initSmListingTabs === 'function') {
+                            window.initSmListingTabs('custom-plc-cdn');
+                        }
+
+                    } else {
+                        console.error('Error loading block:', data.error);
+                        this.$el.innerHTML = '<div class="error">Error loading block</div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Fetch error:', err);
+                    this.$el.innerHTML = '<div class="error">Request failed</div>';
+                });
+            }, delay);
+        }
+    }));
+});
+</script>

@@ -1,0 +1,1204 @@
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Popup
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+<?php
+$popupLayoutData['popup_type'] = '';
+$newsletterData = '';
+$loginLayoutData = '';
+$offerPopupData = '';
+$yesNoPopupData = '';
+$followPopupData = '';
+$videoPopupData = '';
+$detailVideoPopupData = '';
+$cookiePopupData = '';
+$rateSitePopupData = '';
+$rateProductsPopupData = '';
+$abandonmentPopupData = '';
+
+if (!empty($block->getNewsletterData())) {
+    $popupLayoutData = $block->getNewsletterData();
+    if ($popupLayoutData['popup_type']=='newsletter') {
+        $newsletterData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='login_popup') {
+        $loginLayoutData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='offer_popup') {
+        $offerPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='yes_no_popup') {
+        $yesNoPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='follow_popup') {
+        $followPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='video_popup') {
+        $videoPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='details_video_popup') {
+        $detailVideoPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='cookies_popup') {
+        $cookiePopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='rate_site_popup') {
+        $rateSitePopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='rate_products_popup') {
+        $rateProductsPopupData = $popupLayoutData;
+    } elseif ($popupLayoutData['popup_type']=='abandonment_cart_popup') {
+        $abandonmentPopupData = $popupLayoutData;
+    }
+}
+?>
+<div name="layout_setting">
+    <div>
+        <label class="label" translate="true"><?= /* @noEscape */ __('Choose Popup Layout') ?></label>
+        <select class="" id="layout_template" name="layout_setting[layout_template]" 
+        data-form-part="popup_popup_edit_form">
+            <option value=""><?= /* @noEscape */  __("Select Template"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'newsletter') { echo 'selected'; } ?> 
+            value="newsletter"><?= /* @noEscape */  __("Newsletter"); ?></option>
+            <!-- <option <?php if ($popupLayoutData['popup_type'] == 'login_popup') { echo 'selected'; } ?> 
+            value="login_popup"><?= /* @noEscape */  __("Login Popup"); ?></option> -->
+            <option <?php if ($popupLayoutData['popup_type'] == 'offer_popup') { echo 'selected'; } ?> 
+            value="offer_popup"><?= /* @noEscape */  __("Offer Popup/Image Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'yes_no_popup') { echo 'selected'; } ?> 
+            value="yesNo_popup"><?= /* @noEscape */  __("Yes/No Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'follow_popup') { echo 'selected'; } ?> 
+            value="follow_popup"><?= /* @noEscape */  __("Follow Us Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'video_popup') { echo 'selected'; } ?> 
+            value="video_popup"><?= /* @noEscape */  __("Video Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'details_video_popup') { echo 'selected'; } ?> 
+            value="details_video_popup"><?= /* @noEscape */  __("Details Video Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'cookies_popup') { echo 'selected'; } ?> 
+            value="cookies_popup"><?= /* @noEscape */  __("Cookies Popup"); ?></option>
+            <!-- <option <?php if ($popupLayoutData['popup_type'] == 'rate_site_popup') { echo 'selected'; } ?> 
+            value="rate_site_popup"><?= /* @noEscape */  __("Rate Site Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'rate_products_popup') { echo 'selected'; } ?> 
+            value="rate_products_popup"><?= /* @noEscape */  __("Rate Products Popup"); ?></option>
+            <option <?php if ($popupLayoutData['popup_type'] == 'abandonment_cart_popup') { echo 'selected'; } ?> 
+            value="abandonment_cart_popup"><?= /* @noEscape */  __("Abandonment Cart Popup"); ?></option> -->
+        </select>
+    </div>
+
+    <div class="fieldset-wrapper-title">
+        <strong class="legend"><span><?= /* @noEscape */ __('Settings') ?></span></strong>
+    </div>
+    <!--Newsletter Popup-->
+    <div id="newsletter" class="setting_form">      
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[newsletter][heading]" 
+                        value = "<?= /* @noEscape */ $newsletterData['heading'] ?? ''?>"
+                        data-form-part="popup_popup_edit_form" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[newsletter][description]" data-form-part="popup_popup_edit_form" 
+                        class="validate-no-html-tags"
+                        id="description" rows="10" cols="79"><?= /* @noEscape */
+                        $newsletterData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Subscribe Button">
+                        <span><?= $block->escapeHtmlAttr(__('Subscribe Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input name="layout_setting[newsletter][submit_title]"
+                        value = "<?= /* @noEscape */ $newsletterData['submit_title'] ?? ''?>"
+                        data-form-part="popup_popup_edit_form" 
+                        id="newsletter_subscribe_title" title="Subscribe Title"
+                        class="input-text validate-no-html-tags" type="text" 
+                        placeholder="Subscribe Title" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[newsletter][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_enable" value="1" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($newsletterData['close_label_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[newsletter][close_label_status]" 
+                        data-form-part="popup_popup_edit_form"  id="close_label_disable" value="0" class="input-text" 
+                        type="radio" 
+                        <?= /* @noEscape */ !empty($newsletterData['close_label_status']) == 0 ? 'checked' : '' ?> />
+
+                        <input name="layout_setting[newsletter][close_label_title]" 
+                        value = "<?= /* @noEscape */ $newsletterData['close_label_title'] ?? ''?>" 
+                        data-form-part="popup_popup_edit_form"  
+                        id="newsletter_close_label_title" title="Close Label Title" 
+                        class="input-text close-btn-title validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Close button title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[newsletter][close_status]" 
+                        data-form-part="popup_popup_edit_form" value="1" id="close_enable" class="input-text" 
+                        type="radio"
+                        <?= /* @noEscape */ !empty($newsletterData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[newsletter][close_status]" 
+                        data-form-part="popup_popup_edit_form" value="0" id="close_disable" class="input-text" 
+                        type="radio"
+                        <?= /* @noEscape */ !empty($newsletterData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Description Alignn">
+                    <span><?= $block->escapeHtmlAttr(__('Description Align')) ?></span></label>
+                    <div class="control">
+                        <select name="layout_setting[newsletter][element_align]" data-form-part="popup_popup_edit_form" 
+                        id="element_align">
+                            <option value=""><?= /* @noEscape */  __("Select Alignment"); ?></option>
+                            <option value="left" <?php if (!empty($newsletterData['element_align']) &&
+                            $newsletterData['element_align'] == 'left') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Left"); ?></option>
+                            <option value="right" <?php if (!empty($newsletterData['element_align']) &&
+                            $newsletterData['element_align'] == 'right') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Right"); ?></option>
+                            <option value="center" <?php if (!empty($newsletterData['element_align']) &&
+                            $newsletterData['element_align'] == 'center') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Center"); ?></option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[newsletter][popup_type]" 
+                value="newsletter" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Login Popup-->
+    <div id="login_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[login_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $loginLayoutData['heading'] ?? ''?>" 
+                        id="heading" title="Heading" 
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[login_popup][description]" 
+                        data-form-part="popup_popup_edit_form" 
+                        class="validate-no-html-tags"
+                        id="description" rows="10" cols="79"><?= /* @noEscape */
+                        $loginLayoutData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Login Button">
+                        <span><?= $block->escapeHtmlAttr(__('Login Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input name="layout_setting[login_popup][submit_title]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $loginLayoutData['submit_title'] ?? ''?>" 
+                        id="login_btn_title" 
+                        title="Login button title" class="input-text validate-no-html-tags" type="text" 
+                        placeholder="Login button title" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[login_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_enable" value="1" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($loginLayoutData['close_label_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[login_popup][close_label_status]"
+                         data-form-part="popup_popup_edit_form" id="close_label_disable" 
+                         value="0" class="input-text"
+                          type="radio"
+                          <?= /* @noEscape */ !empty($loginLayoutData['close_label_status']) == 0 ? 'checked' : '' ?> />
+
+                        <input name="layout_setting[login_popup][close_label_title]" 
+                        data-form-part="popup_popup_edit_form"
+                         id="login_close_label_title" title="Close Label Title" 
+                         value = "<?= /* @noEscape */ $loginLayoutData['close_label_title'] ?? ''?>" 
+                         class="input-text close-btn-title validate-no-html-tags" type="text" 
+                         placeholder="<?= /* @noEscape */ __('Close button title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                            <input name="layout_setting[login_popup][close_status]" 
+                            data-form-part="popup_popup_edit_form" 
+                            value="1" id="close_enable" class="input-text" type="radio"
+                            <?= /* @noEscape */ !empty($loginLayoutData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[login_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" value="0" id="close_disable" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($loginLayoutData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Description Alignn">
+                    <span><?= $block->escapeHtmlAttr(__('Description Align')) ?></span></label>
+                    <div class="control">
+                        <select name="layout_setting[login_popup][element_align]" 
+                        data-form-part="popup_popup_edit_form" id="element_align">
+                            <option value=""><?= /* @noEscape */  __("Select Alignment"); ?></option>
+                            <option value="left" <?php if (!empty($loginLayoutData['element_align']) &&
+                            $loginLayoutData['element_align'] == 'left') { echo 'selected'; }?> >
+                            <?= /* @noEscape */  __("Left"); ?></option>
+                            <option value="right" <?php if (!empty($loginLayoutData['element_align'])
+                            && $loginLayoutData['element_align'] == 'right') { echo 'selected'; }?> >
+                            <?= /* @noEscape */  __("Right"); ?></option>
+                            <option value="center" <?php if (!empty($loginLayoutData['element_align']) &&
+                            $loginLayoutData['element_align'] == 'center') { echo 'selected'; }?> >
+                            <?= /* @noEscape */  __("Center"); ?></option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[login_popup][popup_type]" value="login_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Offer Popup-->
+    <div id="offer_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="Close Button Color">
+                        <span><?= $block->escapeHtmlAttr(__('Close Button Color')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input name="layout_setting[offer_popup][offer_close_btn_color]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $offerPopupData['offer_close_btn_color'] ?? ''?>" 
+                        id="offer_close_btn_color" title="Color" class="input-text" 
+                        type="color" placeholder="#0000" />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[offer_popup][popup_type]" 
+                value="offer_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <div id="yesNo_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[yesNo_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $yesNoPopupData['heading'] ?? ''?>" id="heading" 
+                        title="Heading" class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[yesNo_popup][description]" 
+                        data-form-part="popup_popup_edit_form" 
+                        class="validate-no-html-tags"
+                        id="description" rows="10" cols="79"><?= /* @noEscape */
+                        $yesNoPopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="background image"><span><?= $block->
+                        escapeHtmlAttr(__('Background Image')) ?></span></label>
+                    <div class="control">
+                        <input data-form-part="popup_popup_edit_form" id="yesNo_bg_img" 
+                        class="input-text" type="file" />
+                        <input name="layout_setting[yesNo_popup][yesNo_bg_img]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="yesNo_bg_imgs" class="input-text" type="hidden" 
+                        value="<?= /* @noEscape */ $yesNoPopupData['yesNo_bg_img'] ?? '' ?>" />
+                        <?php if (!empty($yesNoPopupData['yesNo_bg_img'])) { ?>
+                            <img src="<?= /* @noEscape */ $yesNoPopupData['yesNo_bg_img'];?>" id="layout_form_img"
+                            width="100" height="100" />
+                        <?php }?>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Yes Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Yes Label Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input name="layout_setting[yesNo_popup][yes_url]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="yesNo_yes_url" class="input-text" type="url" 
+                        value = "<?= /* @noEscape */ $yesNoPopupData['yes_url'] ?? ''?>" 
+                        placeholder="<?= /* @noEscape */ __('Yes Button URL'); ?>" />
+
+                        <input name="layout_setting[yesNo_popup][yes_title]" 
+                        value = "<?= /* @noEscape */ $yesNoPopupData['yes_title'] ?? ''?>" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="yesNo_yes_title" class="input-text yes-btn-title validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Yes Button Title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                        <span><?= $block->escapeHtmlAttr(__('Cancel(x) Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[yesNo_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value="1" id="yesNo_cancel_enable" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($yesNoPopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[yesNo_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" value="0" 
+                        id="yesNo_cancel_disable"  class="input-text" 
+                        type="radio" 
+                        <?= /* @noEscape */ !empty($yesNoPopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[yesNo_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="close_label_enable" value="1" class="input-text" 
+                        type="radio"
+                        <?= /* @noEscape */ !empty($yesNoPopupData['close_label_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[yesNo_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="cancel_disable" value="0" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($yesNoPopupData['close_label_status']) == 0 ? 'checked' : '' ?> />
+
+                        <input name="layout_setting[yesNo_popup][close_label_title]" 
+                        data-form-part="popup_popup_edit_form"  
+                        id="yesNo_close_label_title" title="Close Label Title" 
+                        value = "<?= /* @noEscape */ $yesNoPopupData['close_label_title'] ?? ''?>" 
+                        class="input-text close-btn-title validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Close button title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Description Alignn">
+                        <span><?= $block->escapeHtmlAttr(__('Description Align')) ?></span>
+                    </label>
+                    <div class="control">
+                        <select name="layout_setting[yesNo_popup][element_align]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="element_align">
+                            <option value=""><?= /* @noEscape */  __("Select Alignment"); ?></option>
+                            <option value="left" <?php if (!empty($yesNoPopupData['element_align']) &&
+                            $yesNoPopupData['element_align'] == 'left') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Left"); ?></option>
+                            <option value="right" <?php if (!empty($yesNoPopupData['element_align']) &&
+                            $yesNoPopupData['element_align'] == 'right') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Right"); ?></option>
+                            <option value="center" <?php if (!empty($yesNoPopupData['element_align']) &&
+                            $yesNoPopupData['element_align'] == 'center') { echo 'selected'; } ?>>
+                            <?= /* @noEscape */  __("Center"); ?></option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[yesNo_popup][popup_type]" 
+                value="yes_no_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Follow Us Popup-->
+    <div id="follow_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" 
+                        value = "<?= /* @noEscape */ $followPopupData['heading'] ?? ''?>" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[follow_popup][description]" 
+                        data-form-part="popup_popup_edit_form" 
+                        class="validate-no-html-tags"
+                        id="description" rows="10" cols="79"><?= /* @noEscape */
+                        $followPopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="background image"><span><?= $block->
+                        escapeHtmlAttr(__('Background Image')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_bg_img]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="follow_bg_img" class="follow_bg_img-text" type="file" />
+                        <input name="layout_setting[follow_popup][follow_bg_img]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="follow_bg_imgs" class="input-text" type="hidden"
+                        value="<?= /* @noEscape */ $followPopupData['follow_bg_img'] ?? '' ?>" />
+                        <?php if (!empty($followPopupData['follow_bg_img'])) { ?>
+                            <img src="<?= /* @noEscape */ $followPopupData['follow_bg_img'];?>"
+                            id="layout_form_img" width="100" height="100" />
+                        <?php }?>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="facebook url"><span><?= $block->
+                        escapeHtmlAttr(__('Facebook Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_facebook_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_facebook_url" 
+                        title="Facebook Url" 
+                        value = "<?= /* @noEscape */ $followPopupData['follow_facebook_url'] ?? ''?>" 
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="twitter url"><span><?= $block->
+                        escapeHtmlAttr(__('Twitter Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_twitter_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_twitter_url" 
+                        title="Twitter Url"
+                        value = "<?= /* @noEscape */ $followPopupData['follow_twitter_url'] ?? ''?>" 
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="instagram url"><span><?= $block->
+                        escapeHtmlAttr(__('Instagram Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_instagram_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_instagram_url" title="Instagram Url" 
+                        value = "<?= /* @noEscape */ $followPopupData['follow_instagram_url'] ?? ''?>"
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="linkedin url"><span><?= $block->
+                        escapeHtmlAttr(__('LinkedIn Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_linkedin_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_linkedin_url" 
+                        title="LinkedIn Url"
+                        value = "<?= /* @noEscape */ $followPopupData['follow_linkedin_url'] ?? ''?>" 
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="youtube url"><span><?= $block->
+                        escapeHtmlAttr(__('Youtube Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_youtube_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_youtube_url" 
+                        title="youtube Url" 
+                        value = "<?= /* @noEscape */ $followPopupData['follow_youtube_url'] ?? ''?>" 
+                        class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <!-- <div class="field name">
+                    <label class="label" for="other url"><span><?= $block->
+                        escapeHtmlAttr(__('Other Url')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[follow_popup][follow_other_title]" 
+                        data-form-part="popup_popup_edit_form" id="follow_other_title" 
+                        title="Title" value = "<?= /* @noEscape */ $followPopupData['follow_other_title'] ?? ''?>" 
+                        class="input-text" type="text" placeholder="Title" />
+
+                        <input name="layout_setting[follow_popup][follow_other_icon]" 
+                        data-form-part="popup_popup_edit_form" id="follow_other_icon" title="icon" 
+                        class="input-text" type="file" />
+
+                        <input name="layout_setting[follow_popup][follow_other_url]" 
+                        data-form-part="popup_popup_edit_form" id="follow_other_url" title="other Url" 
+                        value = "<?= /* @noEscape */ $followPopupData['follow_other_url'] ?? ''?>" 
+                        class="input-text" type="text" placeholder="URL" />
+                    </div>
+                </div> -->
+                <div class="field name">
+                    <label class="label" for="close button"><span><?= $block->
+                        escapeHtmlAttr(__('Close(x) Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[follow_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="follow_close_btn_enable" 
+                        title="close button" 
+                        class="input-text" value="1" type="radio"
+                        <?= /* @noEscape */ !empty($followPopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[follow_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="follow_close_btn_disable" title="close button" 
+                        class="input-text" value="0" type="radio"
+                        <?= /* @noEscape */ !empty($followPopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Description Alignn">
+                        <span><?= $block->escapeHtmlAttr(__('Description Align')) ?></span>
+                    </label>
+                    <div class="control">
+                        <select name="layout_setting[follow_popup][element_align]" 
+                        data-form-part="popup_popup_edit_form" id="follow_element_align">
+                            <option value=""><?= /* @noEscape */  __("Select Alignment"); ?></option>
+                            <option value="left" <?php if (!empty($followPopupData['element_align']) &&
+                            $followPopupData['element_align'] == 'left') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Left"); ?></option>
+                            <option value="right" <?php if (!empty($followPopupData['element_align']) &&
+                            $followPopupData['element_align'] == 'right') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Right"); ?></option>
+                            <option value="center" <?php if (!empty($followPopupData['element_align']) &&
+                            $followPopupData['element_align'] == 'center') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Center"); ?></option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[follow_popup][popup_type]" 
+                value="follow_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Video Popup-->
+    <div id="video_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[video_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" 
+                        value = "<?= /* @noEscape */ $videoPopupData['heading'] ?? ''?>" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[video_popup][description]" 
+                        data-form-part="popup_popup_edit_form"
+                        class="validate-no-html-tags" 
+                        id="description" rows="10" cols="79"><?= /* @noEscape */
+                        $videoPopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="video url"><span><?= $block->
+                        escapeHtmlAttr(__('Video URL')) ?></span></label>
+                    <div class="control">
+                    <input name="layout_setting[video_popup][video_url]" 
+                    data-form-part="popup_popup_edit_form" 
+                    id="video_url" title="URL" class="input-text validate-no-html-tags" 
+                    value = "<?= /* @noEscape */ $videoPopupData['video_url'] ?? ''?>" 
+                    type="text" placeholder="<?= /* @noEscape */ __('Video URL'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[video_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="video_close_label_enable" 
+                        value="1" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($videoPopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[video_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="video_cancel_disable" 
+                        value="0" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($videoPopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[video_popup][popup_type]" 
+                value="video_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Detail video Popup-->
+    <div id="details_video_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[details_video_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" id="heading" title="Heading" 
+                        class="input-text validate-no-html-tags"
+                        value = "<?= /* @noEscape */ $detailVideoPopupData['heading'] ?? ''?>" 
+                        type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[details_video_popup][description]"
+                        class="validate-no-html-tags" 
+                        data-form-part="popup_popup_edit_form" id="description" rows="10"
+                        cols="79"><?= /* @noEscape */ $detailVideoPopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="video url"><span><?= $block->
+                        escapeHtmlAttr(__('Video URL')) ?></span></label>
+                    <div class="control">
+                    <input name="layout_setting[details_video_popup][details_video_url]" 
+                    data-form-part="popup_popup_edit_form" id="details_video_url" 
+                    title="URL" class="input-text validate-no-html-tags" 
+                    value = "<?= /* @noEscape */ $detailVideoPopupData['details_video_url'] ?? ''?>" 
+                    type="text" placeholder="<?= /* @noEscape */ __('Video URL'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[details_video_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="details_video_close_color_enable" 
+                        value="1" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($detailVideoPopupData['close_status']) == 1
+                        ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[details_video_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="details_video_close_color_disable" 
+                        value="0" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($detailVideoPopupData['close_status']) == 0
+                        ? 'checked' : '' ?> />
+
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                        <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input name="layout_setting[details_video_popup][close_url]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="details_video_close_url" class="input-text validate-no-html-tags"
+                        value = "<?= /* @noEscape */ $detailVideoPopupData['close_url'] ?? ''?>"  
+                        type="text" placeholder="<?= /* @noEscape */ __('Close button URL'); ?>" /> 
+                        <br />
+
+                        <input name="layout_setting[details_video_popup][close_title]" 
+                        data-form-part="popup_popup_edit_form" id="details_video_close_title" 
+                        value = "<?= /* @noEscape */ $detailVideoPopupData['close_title'] ?? ''?>"  
+                        title="Close Label Title" class="input-text validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Close button title'); ?>" />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[details_video_popup][popup_type]" value="details_video_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Cookies Popup-->
+    <div id="cookies_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[cookies_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" 
+                        value = "<?= /* @noEscape */ $cookiePopupData['heading'] ?? ''?>" 
+                        type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[cookies_popup][description]" 
+                        data-form-part="popup_popup_edit_form"
+                        class="validate-no-html-tags" 
+                        id="description" rows="10"
+                        cols="79"><?= /* @noEscape */ $cookiePopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Background Image"><span><?= $block->
+                        escapeHtmlAttr(__('Background Image')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[cookies_popup][cookies_bg_img]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_bg_img" class="input-text" type="file" />
+                        <input name="layout_setting[cookies_popup][cookies_bg_img]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_bg_imgs" class="input-text" type="hidden"
+                        value="<?= /* @noEscape */ $cookiePopupData['cookies_bg_img'] ?? '' ?>" />
+                        <?php if (!empty($cookiePopupData['cookies_bg_img'])) { ?>
+                            <img src="<?= /* @noEscape */ $cookiePopupData['cookies_bg_img'];?>" id="layout_form_img"
+                            width="100" height="100" />
+                        <?php }?>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Yes Label Button">
+                    <span><?= $block->escapeHtmlAttr(__('Yes Label Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[cookies_popup][yes_url]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_yes_btn_url" class="input-text" 
+                        value = "<?= /* @noEscape */ $cookiePopupData['yes_url'] ?? ''?>" 
+                        type="url" placeholder="<?= /* @noEscape */ __('Yes Button URL'); ?>" />
+                        <input name="layout_setting[cookies_popup][yes_title]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_yes_btn_title" title="Yes Label Title" 
+                        value = "<?= /* @noEscape */ $cookiePopupData['yes_title'] ?? ''?>" 
+                        class="input-text yes-btn-title validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Yes Button Title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[cookies_popup][close_url]" 
+                        data-form-part="popup_popup_edit_form" id="cookies_close_url" 
+                        class="input-text validate-no-html-tags" type="text" 
+                        value = "<?= /* @noEscape */ $cookiePopupData['close_url'] ?? ''?>"
+                        placeholder="<?= /* @noEscape */ __('Close button URL'); ?>" />
+
+                        <input name="layout_setting[cookies_popup][close_title]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_close_title" title="Close Label Title" 
+                        value = "<?= /* @noEscape */ $cookiePopupData['close_title'] ?? ''?>" 
+                        class="input-text close-btn-title validate-no-html-tags" 
+                        type="text" placeholder="<?= /* @noEscape */ __('Close button title'); ?>" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[cookies_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_close_enable" value="1" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($cookiePopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[cookies_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="cookies_close_disable" value="0" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($cookiePopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Description Alignn">
+                    <span><?= $block->escapeHtmlAttr(__('Description Align')) ?></span></label>
+                    <div class="control">
+                        <select name="layout_setting[cookies_popup][element_align]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="element_align">
+                            <option value=""><?= /* @noEscape */  __("Select Alignment"); ?></option>
+                            <option value="left" <?php if (!empty($newsletterData['element_align']) &&
+                            $newsletterData['element_align'] == 'left') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Left"); ?></option>
+                            <option value="right" <?php if (!empty($newsletterData['element_align']) &&
+                            $newsletterData['element_align'] == 'right') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Right"); ?></option>
+                            <option value="center" <?php if (!empty($newsletterData['element_align'])
+                            && $newsletterData['element_align'] == 'center') { echo 'selected'; }?>>
+                            <?= /* @noEscape */  __("Center"); ?></option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[cookies_popup][popup_type]" value="cookies_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Rate Site Popup-->
+    <div id="rate_site_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[rate_site_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" id="heading" 
+                        title="Heading" class="input-text validate-no-html-tags" 
+                        value = "<?= /* @noEscape */ $rateSitePopupData['heading'] ?? ''?>" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="description"><span><?= $block->
+                        escapeHtmlAttr(__('Short Description')) ?></span></label>
+                    <div class="control">
+                        <textarea name="layout_setting[rate_site_popup][description]" 
+                        data-form-part="popup_popup_edit_form"
+                        class="validate-no-html-tags" 
+                        id="description" rows="10"
+                        cols="79"><?= /* @noEscape */ $rateSitePopupData['description'] ?? ''?></textarea>
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="like button"><span><?= $block->
+                        escapeHtmlAttr(__('Like Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[rate_site_popup][rate_site_like_img]" 
+                        data-form-part="popup_popup_edit_form" id="rate_site_like_img" 
+                        class="input-text" type="file" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="dislike button"><span><?= $block->
+                        escapeHtmlAttr(__('Dislike Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[rate_site_popup][rate_site_dislike_img]" 
+                        data-form-part="popup_popup_edit_form" id="rate_site_dislike_img" 
+                        class="input-text" type="file" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[rate_site_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="rate_site_close_enable" value="1" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($rateSitePopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[rate_site_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="rate_site_close_disable" value="0" class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($rateSitePopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[rate_site_popup][popup_type]" value="rate_site_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Rate Products Popup-->
+    <div id="rate_products_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[rate_products_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" 
+                        value = "<?= /* @noEscape */ $rateProductsPopupData['heading'] ?? ''?>" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close(x) Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[rate_products_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="rate_products_close_enable" value="1" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($rateProductsPopupData['close_status']) == 1 ? 'checked' : '' ?> />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[rate_products_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="rate_products_close_disable" value="0" 
+                        class="input-text" type="radio"
+                        <?= /* @noEscape */ !empty($rateProductsPopupData['close_status']) == 0 ? 'checked' : '' ?> />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="submit button"><span><?= $block->
+                        escapeHtmlAttr(__('Submit Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[rate_products_popup][submit_title]" 
+                        data-form-part="popup_popup_edit_form" id="rate_products_submit_title" 
+                        class="input-text validate-no-html-tags"
+                        value = "<?= /* @noEscape */ $rateProductsPopupData['submit_title'] ?? ''?>" 
+                        type="text" placeholder="Submit Button Title" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[rate_products_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_enable" 
+                        value="1" class="input-text" type="radio" />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input  name="layout_setting[rate_products_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_disable" 
+                        value="0" class="input-text" type="radio" />
+
+                        <input name="layout_setting[rate_products_popup][close_label_title]" 
+                        data-form-part="popup_popup_edit_form"  
+                        value = "<?= /* @noEscape */ $rateProductsPopupData['close_label_title'] ?? ''?>" 
+                        id="rate_products_close_label_title" title="Close Label Title" 
+                        class="input-text close-btn-title validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[rate_products_popup][popup_type]" value="rate_products_popup" />
+            </div>
+        </fieldset>
+    </div>
+    <!--Abandonmen cart Popup-->
+    <div id="abandonment_cart_popup" class="setting_form">
+        <fieldset class="fieldset row">
+            <div class="fields col-md-6">
+                <div class="field name">
+                    <label class="label" for="popup heading"><span><?= $block->
+                        escapeHtmlAttr(__('Popup Heading')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[abandonment_cart_popup][heading]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $abandonmentPopupData['heading'] ?? ''?>" 
+                        id="heading" title="Heading" class="input-text validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[abandonment_cart_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="abandonment_cart_close_enable" 
+                        value="1" class="input-text" type="radio" />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[abandonment_cart_popup][close_status]" 
+                        data-form-part="popup_popup_edit_form" id="abandonment_cart_close_disable" 
+                        value="0" class="input-text" type="radio" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="checkout button"><span><?= $block->
+                        escapeHtmlAttr(__('Checkout Button')) ?></span></label>
+                    <div class="control">
+                        <input name="layout_setting[abandonment_cart_popup][submit_title]" 
+                        data-form-part="popup_popup_edit_form" 
+                        value = "<?= /* @noEscape */ $abandonmentPopupData['submit_title'] ?? ''?>" 
+                        id="abandonment_cart_checkout_title" class="input-text validate-no-html-tags" type="text" 
+                        placeholder="Checkout Button Title" />
+                    </div>
+                </div>
+                <div class="field name">
+                    <label class="label" for="Close Label Button">
+                    <span><?= $block->escapeHtmlAttr(__('Close Label Button')) ?></span></label>
+                    <div class="control">
+                        <?= /* @noEscape */  __("Enable"); ?>
+                        <input name="layout_setting[abandonment_cart_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_enable" 
+                        value="1" class="input-text" type="radio" />
+
+                        <?= /* @noEscape */  __("Disable"); ?>
+                        <input name="layout_setting[abandonment_cart_popup][close_label_status]" 
+                        data-form-part="popup_popup_edit_form" id="close_label_disable" 
+                        value="0" class="input-text" type="radio" />
+
+                        <input name="layout_setting[abandonment_cart_popup][close_label_title]" 
+                        data-form-part="popup_popup_edit_form"  
+                        value = "<?= /* @noEscape */ $abandonmentPopupData['close_label_title'] ?? ''?>" 
+                        id="abandonment_cart_close_label_title" title="Close Label Title" 
+                        class="input-text close-btn-title validate-no-html-tags" type="text" />
+                    </div>
+                </div>
+                <input type="hidden" data-form-part="popup_popup_edit_form" 
+                name="layout_setting[abandonment_cart_popup][popup_type]" 
+                value="abandonment_cart_popup" />
+            </div>
+        </fieldset>
+    </div>
+</div>
+
+<script>
+require([
+    "jquery"
+], function($){
+    //hide all popup onload
+    $('.setting_form').hide()
+    $('#newsletter_close_label_title').hide()
+    $('#login_close_label_title').hide()
+    $('#yesNo_close_label_title').hide()
+    $('#rate_products_close_label_title').hide()
+    $('#abandonment_cart_close_label_title').hide()
+    
+
+    //show and hide layout form
+    $('#layout_template').on('change', function(){
+        let popupVal = ''
+        $('.setting_form').hide() //hide all popup onchange
+        $('#'+this.value).show() //show form on selected dropdown value 
+        popupVal = this.value.replace('_popup','') //assign value in variable after replace _popup
+        $("input[name="+"'layout_setting["+this.value+"][close_label_status]']").addClass('pesudoClass') 
+        $("input[name="+"'layout_setting["+this.value+"][close_color_status]']").addClass('pesudoClass')
+        closeStatusFn(popupVal, this.value) //call function to show radio button
+        selectedImage(popupVal)
+    });
+
+    //declare closeStatusFn working
+    function closeStatusFn(popupVal, org)
+    {
+        $('#'+popupVal+'_close_label_title').hide() //hide title field of selected template
+        $('#'+popupVal+'_close_color').hide() //hide color field of selected template
+        //event to get value of radio button
+        $("input[name="+"'layout_setting["+org+"][close_label_status]']").click(function(){
+            //remove class to show ::after in radio button
+            $("input[name="+"'layout_setting["+org+"][close_label_status]']").removeClass('pesudoClass')
+            //title box show if radio is enable
+            this.value == 1  ? $('#'+popupVal+'_close_label_title').show() : $('#'+popupVal+'_close_label_title').hide()
+        });
+
+        if($("input[name="+"'layout_setting["+org+"][close_label_status]']:checked").val()==1) {
+            $('#'+popupVal+'_close_label_title').show()
+        }else{
+            $('#'+popupVal+'_close_label_title').hide()
+        }
+
+        $("input[name="+"'layout_setting["+this.value+"][close_color_status]']").click(function(){
+            //remove class to show ::after in radio button
+            $("input[name="+"'layout_setting["+this.value+"][close_color_status]']").removeClass('pesudoClass')
+            //title box show if radio is enable
+            this.value == 1  ? $('#'+popupVal+'_close_color').show() : $('#'+popupVal+'_close_color').hide()
+        });
+
+        if($("input[name="+"'layout_setting["+this.value+"][close_color_status]']:checked").val()==1) {
+            $('#'+popupVal+'_close_color').show()
+        }else{
+            $('#'+popupVal+'_close_color').hide()
+        }
+    }
+
+    $('#layout_template option').each(function(){
+        if (this.selected) {
+            $('#'+this.value).show()
+            popupVal = this.value.replace('_popup','') //assign value in variable after replace _popup
+            $("input[name="+"'layout_setting["+this.value+"][close_label_status]']").addClass('pesudoClass') 
+            $("input[name="+"'layout_setting["+this.value+"][close_color_status]']").addClass('pesudoClass')
+            closeStatusFn(popupVal, this.value) //call function to show radio button
+            selectedImage(popupVal)
+        }
+    })
+
+    function selectedImage(popupVal) {
+        $('#'+popupVal+'_bg_img').on('change', function(e){
+            event.preventDefault()
+            $('#'+popupVal+'_img_preview').remove()
+            $('#'+popupVal+'_bg_img').after('<img src="" id="'+popupVal+'_img_preview" width="100" height="100" />')
+
+            let reader = new FileReader();
+            let formData = new FormData();
+            let files = $('#'+popupVal+'_bg_img')[0].files;
+            reader.onload = function (e) {
+                $('#'+popupVal+'_img_preview')
+                    .attr('src', e.target.result);
+            }
+            reader.readAsDataURL(files[0]);
+            if(files.length > 0) {
+                formData.append('file', files[0]);
+                formData.append('form_key', '<?= /* @noEscape */ $block->getFormKey(); ?>');
+                $.ajax({
+                    url: "<?= /* @noEscape */ $block->getUrl('popup/popup/uploadImage/')?>",
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function(response){
+                        if(response.error == false){
+                            $('#'+popupVal+'_bg_imgs').val(response.data.path)
+                            console.log(response.message);
+                        }else{
+                            console.log(response.message);
+                        }
+                    },
+                });
+            }
+
+        })
+    }
+    
+});
+</script>
+<style>
+    strong.legend{
+        color: #303030;
+        font-size: 1.7rem;
+        font-weight: 600;
+        padding: 7px 0 10px;
+        display: inline-block;
+    }
+    .fieldset-wrapper-title{
+        position: static;
+        border-bottom: 1px solid #cac3b4;
+        margin: 0 -20px 18px;
+        float: none;
+    }
+    .control input[type="radio"]{
+        margin-left: 7px;
+    }
+    .control .close-btn-title, .yes-btn-title{ margin-top: 13px; }
+    /* .control .pesudoClass::after{
+        content: none !important;
+        background: none !important;
+    } */
+</style>

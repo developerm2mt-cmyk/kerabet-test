@@ -1,0 +1,153 @@
+<?php
+//$_config = $this->getData('config');
+?>
+<div class="header-container header-style-14 desktop">
+    <div class="header-14-content">
+        <div class="header-top">
+            <div class="container">
+                <div class="row row-topheader">
+                    <div class="col-lg-2 col-md-2 col-sm-2 language-currency-header" id="language-currency-header">
+                        <!--<div class="language-wrapper"></div>-->
+                        <?php echo $this->getChildHtml('language-header'); ?>
+                        <?php
+                        /*$languageBlock = $block->getLayout()->createBlock(\Magento\Store\Block\Switcher::class)
+                            ->setTemplate('Magento_Store::switch/languages.phtml');
+                        echo $languageBlock->toHtml();*/
+                        ?>
+                        <?php echo $this->getChildHtml('currency-header'); ?></div>
+                    <div class="col-lg-10 col-md-10 col-sm-10 header-top-links">
+                        <?php echo $block->getChildHtml('toplinks-header');
+                        /*$topLinkBlock = $block->getLayout()->createBlock(\Magento\Framework\View\Element\Html\Links::class);
+                        echo $topLinkBlock->toHtml();*/
+                        ?></div>
+                </div>
+            </div>
+        </div>
+        <div class="header-middle">
+            <div class="container">
+                <div class="middle-content">
+                    <div class="row">
+                        <div class="col-xl-2 col-lg-3 logo-header" id="logo-header"><?php echo $block->getChildHtml('logo_theme'); ?></div>
+                        <div class="col-xl-10 col-lg-9 header-middle-right">
+                            <div class="search-header"><?php //echo $block->getChildHtml('search-header-pro');
+                                /*$searchBlock = $block->getLayout()->createBlock(\Sm\SearchBox\Block\SearchBox::class)
+                                    ->setTemplate('Sm_SearchBox::searchbox.form.mini.phtml');
+                                 echo $searchBlock->toHtml();*/
+                                 ?></div>
+                            <div class="minicart-header">
+                                <div class="minicart-content"><?php
+                                    echo $block->getChildHtml('cart-header');
+                                    /*echo $block->getLayout()->createBlock(\Magento\Checkout\Block\Cart\Sidebar::class)
+                                        ->setTemplate('Magento_Checkout::cart/minicart.phtml')->toHtml();*/
+                                   ?></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-2 col-lg-3 sidebar-megamenu" id="sidebar-megamenu">
+                        <div class="megamenu-content-sidebar">
+                            <div class="btn-megamenu"><a href="javascript:void(0)" title="<?php echo __('All Categories') ?>"><?php echo __('All Categories') ?></a>
+                            </div>
+                            <div id="menu-ver-content" class="menu-ver-content"><?php //if ($_config->getGeneral('menu_style') != 'megamenu') {
+                            if (true){
+                                    //echo $block->getChildHtml('navigation-header-megamenu');
+                                    echo $block->getChildHtml('navigation-header');
+                                } ?></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-10 col-lg-9 main-megamenu"><?php echo $block->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('megamenu-horizontal')->toHtml(); ?></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    require(['jquery'], function($){
+        $(document).ready( function() {
+            function loadHeaderStyle() {
+                <?php
+                //if ($_config->getGeneral('menu_style') == 'megamenu'){
+                if (true){
+                    ?>
+                    $.ajax({
+                        url: '/megamenu/index/headermenu',
+                        type: 'GET',
+                        success: function (response) {
+                            $('#menu-ver-content').html(response);
+                        },
+                        error: function (request, error) {
+                            console.error('Failed to load mobile menu ' + error);
+                        }
+                    });
+                    <?php
+                }
+                ?>
+                // language header menu
+                /*$.ajax({
+                    url: '/megamenu/index/languageheader',
+                    type: 'GET',
+                    success: function (response) {
+                        $('#language-currency-header').html(response);
+                    },
+                    error: function (request, error) {
+                        console.error('Failed to load mobile menu ' + error);
+                    }
+                });*/
+                // theme logo
+               /* $.ajax({
+                    url: '/megamenu/index/logotheme',
+                    type: 'GET',
+                    success: function (response) {
+                        console.log("logo response");
+                        console.log(response);
+                        $('#logo-header').html(response);
+                    },
+                    error: function (request, error) {
+                        console.error('Failed to load mobile menu ' + error);
+                    }
+                });*/
+                // search header pro
+                $.ajax({
+                    url: '/megamenu/index/searchheaderpro',
+                    type: 'GET',
+                    success: function (response) {
+                        $('.search-header').html(response);
+                    },
+                    error: function (request, error) {
+                        console.error('Failed to load mobile menu ' + error);
+                    }
+                });
+            }
+            setTimeout(loadHeaderStyle,2000);
+            //languageHeader();
+            /*function loadMobileMenu() {
+               if ($(window).width() < 992) {
+                    $.ajax({
+                        url: '/megamenu/index/headermobile',
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function (response) {
+                            console.log(response);
+                            $('#sidebar-megamenu').html(response.html);
+                        },
+                        error: function () {
+                            console.error('Failed to load mobile menu');
+                           }
+                    });
+                }else {
+                    $("#navigation-mobile-container").remove();
+                }
+            }
+            setTimeout(loadMobileMenu,2000);
+            loadMobileMenu();
+            $(window).resize(function () {
+                loadMobileMenu();
+            });*/
+        });
+    });
+</script>

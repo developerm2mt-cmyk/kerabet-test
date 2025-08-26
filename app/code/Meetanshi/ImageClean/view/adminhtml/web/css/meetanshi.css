@@ -1,0 +1,16 @@
+.meetanshi .title:before {
+    background-image: url(https://meetanshi.com/media/logo.png);
+    background-size: 150px 19px;
+    display: inline-block;
+    width: 150px;
+    height: 19px;
+    content: "";
+    background-repeat: no-repeat;
+}
+.admin__menu #menu-meetanshi-imageclean-imageclean > a::before {
+    content: url('../images/meetanshi.svg');
+    height: 28px;
+    margin: 0 auto;
+    width: 30px;
+    margin-bottom: 5px;
+}

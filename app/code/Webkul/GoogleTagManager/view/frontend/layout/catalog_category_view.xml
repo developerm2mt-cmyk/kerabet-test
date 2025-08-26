@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c)  Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Catalog\Block\Category\View" name="wk_fb_pixel_category" template="Webkul_GoogleTagManager::fbpixel/category.phtml" after="wk_fb_pixel">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Webkul\GoogleTagManager\ViewModel\Helper</argument>
+                </arguments>
+            </block>
+            <block class="Webkul\GoogleTagManager\Block\DataLayer\Category" name="tag_manager_block_category" template="data_layer.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

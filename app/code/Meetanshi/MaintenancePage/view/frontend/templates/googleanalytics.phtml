@@ -1,0 +1,27 @@
+<?php
+    /** @var \Meetanshi\MaintenancePage\Block\Index $block */
+    $helper = $block->getHelper();
+?>
+<?php if ($helper->isGoogleAnalyticsEnabled()): ?>
+    <?php $trackingId = $helper->getGoogleAnalyticsTrackingId(); ?>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!--<script type="text/javascript" defer async src="https://www.googletagmanager.com/gtag/js?id=<?/*=$trackingId*/?>"></script>-->
+    <script type="text/javascript">
+        window.addEventListener('scroll', function() {
+            if (!window.gtmLoaded) {
+                var script = document.createElement('script');
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=G<?=$trackingId?>';
+                script.async = true;
+                script.defer = true;
+                document.head.appendChild(script);
+                window.gtmLoaded = true;
+
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', '<?=$trackingId?>');
+            }
+        }, { once: true });
+    </script>
+<?php endif; ?>

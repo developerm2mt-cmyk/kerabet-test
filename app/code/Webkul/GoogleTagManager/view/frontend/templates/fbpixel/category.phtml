@@ -1,0 +1,20 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$viewModel = $block->getViewModel();
+$helper = $viewModel->getGtmHelper();
+$pixel_id = $helper->getPixelId();
+if ($pixel_id && $helper->getConfigValue('category')): ?>
+    <script>
+        fbq('trackCustom', 'ViewCategory', {
+            content_category: '<?= $escaper->escapeHtml($block->getCurrentCategory()->getName()) ?>'
+        });
+    </script>
+<?php endif; ?>

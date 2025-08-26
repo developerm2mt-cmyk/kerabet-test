@@ -1,0 +1,107 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Customization
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+
+$posCustomerModel = $objectManager->get(
+    \Webkul\ImportPos\Model\PosCustomer::class
+);
+$customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
+$customerId = $customerSession->getCustomer()->getId();
+$customer = $objectManager->get(\Magento\Customer\Api\CustomerRepositoryInterface::class)->getById($customerId);
+
+$posCustomer = [];
+$posCustomer = $posCustomerModel->getCustomerByInfo(
+    $customer->getEmail(),
+    (!empty($customer->getCustomAttribute('ruc'))) ? $customer->getCustomAttribute('ruc')->getValue() : null,
+    (!empty($customer->getCustomAttribute('client_code'))) ? $customer->getCustomAttribute('client_code')->getValue() : ''
+);
+
+if (isset($posCustomer[0])) {
+    $posCustomer = $posCustomer[0];
+}
+?>
+<?php if (!empty($posCustomer)) { ?>
+<div class="table-wrapper orders-recent">
+    <table class="data table table-order-items recent" id="my-orders-table">
+        <caption class="table-caption"><?= __('Additional Account Info') ?></caption>
+        <tbody>
+            <tr>
+                <th data-th="<?= __('Código') ?>" class="col col-attr1 wk-col"><?= __('Código') ?></th>
+                <td data-th="<?= __('Código') ?>" class="col col-attr1 date"><?= $posCustomer['Codigo']; ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Razón social') ?>" class="col col-attr2 wk-col"><?= __('Razón social') ?></th>
+                <td data-th="<?= __('Razón social') ?>" class="col col-attr2 date"><?= $posCustomer['Nombre'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Tipo de identificación') ?>" class="col col-attr3 wk-col"><?= __('Tipo de identificación') ?></th>
+                <td data-th="<?= __('Tipo de identificación') ?>" class="col col-attr3 date"><?= $posCustomer['TipoIdentificacion'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Identificación') ?>" class="col col-attr4 wk-col"><?= __('Identificación') ?></th>
+                <td data-th="<?= __('Identificación') ?>" class="col col-attr4 date"><?= $posCustomer['RUC'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Teléfono 1') ?>" class="col col-attr5 wk-col"><?= __('Teléfono 1') ?></th>
+                <td data-th="<?= __('Teléfono 1') ?>" class="col col-attr5 date"><?= $posCustomer['Telefono1'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Teléfono 2') ?>" class="col col-attr6 wk-col"><?= __('Teléfono 2') ?></th>
+                <td data-th="<?= __('Teléfono 2') ?>" class="col col-attr6 date"><?= $posCustomer['Telefono2'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Zona') ?>" class="col col-attr7 wk-col"><?= __('Zona') ?></th>
+                <td data-th="<?= __('Zona') ?>" class="col col-attr7 date"><?= $posCustomer['Territorio'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('País - Ciudad') ?>" class="col col-attr8 wk-col"><?= __('País - Ciudad') ?></th>
+                <td data-th="<?= __('País - Ciudad') ?>" class="col col-attr8 date"><?= $posCustomer['Localidad'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Tipo de negocio') ?>" class="col col-attr9 wk-col"><?= __('Tipo de negocio') ?></th>
+                <td data-th="<?= __('Tipo de negocio') ?>" class="col col-attr9 date"><?= $posCustomer['MsgBox'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Vendedor Interno') ?>" class="col col-attr10 wk-col"><?= __('Vendedor Interno') ?></th>
+                <td data-th="<?= __('Vendedor Interno') ?>" class="col col-attr10 date"><?= $posCustomer['VendedorInterno'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Email VendedorInterno') ?>" class="col col-attr11 wk-col"><?= __('Email VendedorInterno') ?></th>
+                <td data-th="<?= __('Email VendedorInterno') ?>" class="col col-attr11 date"><?= $posCustomer['EmailVendedorInterno'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Vendedor Externo') ?>" class="col col-attr12 wk-col"><?= __('Vendedor Externo') ?></th>
+                <td data-th="<?= __('Vendedor Externo') ?>" class="col col-attr12 date"><?= $posCustomer['VendedorExterno'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Email VendedorExterno') ?>" class="col col-attr13 wk-col"><?= __('Email VendedorExterno') ?></th>
+                <td data-th="<?= __('Email VendedorExterno') ?>" class="col col-attr13 date"><?= $posCustomer['EmailVendedorExterno'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Oficial de Cuenta') ?>" class="col col-attr14 wk-col"><?= __('Oficial de Cuenta') ?></th>
+                <td data-th="<?= __('Oficial de Cuenta') ?>" class="col col-attr14 date"><?= $posCustomer['Oficial'] ?></td>
+            </tr>
+            <tr>
+                <th data-th="<?= __('Recaudador') ?>" class="col col-attr15 wk-col"><?= __('Recaudador') ?></th>
+                <td data-th="<?= __('Recaudador') ?>" class="col col-attr15 date"><?= $posCustomer['Recaudador'] ?></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .wk-col {
+        width: 30% !important;
+    }
+</style>
+<?php } ?>

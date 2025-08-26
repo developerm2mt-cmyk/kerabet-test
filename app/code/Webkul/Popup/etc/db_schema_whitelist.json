@@ -1,0 +1,117 @@
+{
+    "wk_popup": {
+        "column": {
+            "entity_id": true,
+            "status": true,
+            "popup_name": true,
+            "customer_group": true,
+            "start_date": true,
+            "end_date": true,
+            "layout_type": true,
+            "display_device": true,
+            "pages": true,
+            "specific_page_url": true,
+            "category_combo_box": true,
+            "popup_position": true,
+            "popup_animation_entrence": true,
+            "popup_animation_exit": true,
+            "popup_avail": true,
+            "match_class_css": true,
+            "match_id": true,
+            "frequency": true,
+            "close_popup": true,
+            "close_popup_esc": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+
+    "wk_template_list": {
+        "column": {
+            "entity_id": true,
+            "status": true,
+            "template_name": true,
+            "template_desc": true,
+            "template_html": true,
+            "template_css": true,
+            "field_status": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+
+    "wk_layout_template": {
+        "column": {
+            "entity_id": true,
+            "popup_id": true,
+            "heading": true,
+            "description": true,
+            "submit_title": true,
+            "offer_close_btn_color": true,
+            "yesNo_bg_img": true,
+            "yes_url": true,
+            "yes_title": true,
+            "follow_bg_img": true,
+            "follow_facebook_url": true,
+            "follow_twitter_url": true,
+            "follow_instagram_url": true,
+            "follow_linkedin_url": true,
+            "follow_youtube_url": true,
+            "follow_other_title": true,
+            "follow_other_icon": true,
+            "follow_other_url": true,
+            "video_url": true,
+            "details_video_url": true,
+            "close_color_status": true,
+            "close_color": true,
+            "close_url": true,
+            "close_title": true,
+            "cookies_bg_img": true,
+            "rate_site_like_img": true,
+            "rate_site_dislike_img": true,
+            "close_label_status": true,
+            "close_label_title": true,
+            "close_status": true,
+            "element_align": true,
+            "popup_type": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+
+    "wk_popup_report": {
+        "column": {
+            "entity_id": true,
+            "views": true,
+            "clicks": true,
+            "ctr": true,
+            "average_popup_view_duration": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+
+    "wk_popup_data_list": {
+        "column": {
+            "entity_id": true,
+            "popup_data": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

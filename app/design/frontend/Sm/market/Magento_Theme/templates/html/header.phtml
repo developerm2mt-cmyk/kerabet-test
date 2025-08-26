@@ -1,0 +1,58 @@
+<?php /** * Copyright © 2016 Magento. All rights reserved. * See COPYING.txt for license details. */
+/** * @var \Magento\Theme\Block\Html\Header $block */
+$_config = $this->helper('Sm\Market\Helper\Data');
+$headerStyle = $_config->getThemeLayout('header_style');
+?>
+<?php
+include($block->getTemplateFile("Magento_Theme::html/header-style/" . $headerStyle . ".phtml"));
+?>
+
+<!--<div id="sm-header-data"></div>-->
+
+<?php if ($_config->getAdvanced('show_newsletter_popup')) {
+    echo $block->getChildHtml('form.subscribe.popup');
+} ?>
+
+<?php if ($_config->getGeneral('menu_ontop') == 1) { ?>
+    <script type="text/javascript">
+        require([
+            'jquery'
+        ], function ($) {
+            function loadHeaderStyle() {
+                $.ajax({
+                    url: '/megamenu/index/headerscript', // Magento 2 controller route
+                    type: 'POST',
+                    data: {style:'<?php echo $headerStyle?>'},
+                    success: function (response) {
+                        $('#sm-header-data').html(response);
+                    },
+                    error: function (request, error) {
+                        console.error('Failed to load mobile menu ' + error);
+                    }
+                });
+            }
+            //loadHeaderStyle();
+            $window = $(window);
+            if ($('.header-bottom').length) {
+                menu_offset_top = $('.header-bottom').offset().top;
+
+                function processScroll() {
+                    var scrollTop = $window.scrollTop();
+                    if (scrollTop >= menu_offset_top) {
+                        $('.header-bottom').addClass('menu-on-top');
+                        $('body').addClass('body-on-top');
+                    } else if (scrollTop <= menu_offset_top) {
+                        $('.header-bottom').removeClass('menu-on-top');
+                        $('body').removeClass('body-on-top');
+                    }
+                }
+
+                processScroll();
+                $window.scroll(function () {
+                    processScroll();
+                });
+            }
+            $(".header-container").show();
+        });
+    </script>
+<?php } ?>

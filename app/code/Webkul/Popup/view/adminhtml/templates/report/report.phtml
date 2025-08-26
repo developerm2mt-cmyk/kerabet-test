@@ -1,0 +1,130 @@
+<?php
+$report = $block->getReportData();
+$time = '';
+$views = [];
+$clicks = [];
+$ctr = [];
+$seconds = '';
+$dataPoints = [];
+$dataPoints1 = [];
+$dataPoints2 = [];
+foreach ($report as $r) {
+    $views[] = $r['views'];
+    $clicks[] = $r['clicks'];
+    $ctr[] = $r['ctr'];
+    if (!empty($r['average_popup_view_duration'])) { $time = $r['average_popup_view_duration'];}
+    $parsed = date_parse($time);
+    $seconds = $parsed['hour'] * 3600 + $parsed['minute'] * 60 + $parsed['second'];
+
+    $dataPoints[] = [
+        'y' => $r['views'],
+        'label' => date("m/Y", strtotime($r['created_at'])),
+    ];
+
+    $dataPoints1[] = [
+        'y' => $r['clicks'],
+        'label' => date("m/Y", strtotime($r['created_at'])),
+    ];
+
+    $dataPoints2[] = [
+        'y' => $seconds,
+        'label' => date("m/Y", strtotime($r['created_at'])),
+    ];
+}
+?>
+<div class="container">
+    <h2><?= /* @noEscape */ __('Report will helps you in conversion of your website.'); ?></h2>
+    <div class="row report_row">
+        <div class="col-md-3 width">
+            <span class="top-text"><?= /* @noEscape */ __('Views'); ?></span>
+            <span class="below-text"><?= $block->escapeHtml(array_sum($views)); ?></span>
+        </div>
+        <div class="col-md-3 width">
+            <span class="top-text"><?= /* @noEscape */ __('Clicks'); ?></span>
+            <span class="below-text"><?= $block->escapeHtml(array_sum($clicks)); ?></span>
+        </div>
+        <!-- <div class="col-md-3 width">
+            <span class="top-text">CTR</span>
+            <span class="below-text"><?= $block->escapeHtml(array_sum($ctr)); ?>%</span>
+        </div> -->
+        <div class="col-md- width">
+            <span class="top-text"><?= /* @noEscape */ __('Average Popup View Duration'); ?></span>
+            <span class="below-text"><?= $block->escapeHtml($seconds);?> <?= /* @noEscape */ __('seconds'); ?></span>
+        </div>
+    </div>
+    <div style="width:100%;">
+        <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+    </div>
+</div>
+
+<script>
+    require([
+        "jquery",
+        "Webkul_Popup/js/canvasjs"
+    ], function($, CanvasJS){
+ 
+        var chart = new CanvasJS.Chart("chartContainer", {
+            title: {
+                text: "Views, Clicks and Average time on popup"
+            },
+            axisY: {
+                title: "Numbers"
+            },
+            data: [
+                {
+                    type: "line",
+                    name: "Views",
+                    indexLabel: "{y}",
+                    showInLegend: true,
+                    xValueFormatString: "YYYY",
+                    xValueType: "dateTime",
+                    dataPoints: <?= /* @noEscape */ json_encode($dataPoints, JSON_NUMERIC_CHECK); ?>
+                },
+                {
+                    type: "line",
+                    name: "Clicks",
+                    indexLabel: "{y}",
+                    showInLegend: true,
+                    xValueFormatString: "YYYY",
+                    xValueType: "dateTime",
+                    dataPoints: <?= /* @noEscape */ json_encode($dataPoints1, JSON_NUMERIC_CHECK); ?>
+                },
+                {
+                    type: "line",
+                    name: "Average Popup View Duration in Seconds",
+                    indexLabel: "{y}",
+                    showInLegend: true,
+                    xValueFormatString: "YYYY",
+                    xValueType: "dateTime",
+                    dataPoints: <?= /* @noEscape */ json_encode($dataPoints2, JSON_NUMERIC_CHECK); ?>
+                }
+            ]
+        });
+        chart.render();
+        
+    })
+</script>
+
+<style>
+    h2{
+        font-weight: 500;
+        color: black;
+    }
+    .width{
+        width: 25%;
+        float: left;
+    }
+    .top-text, .below-text{
+        display: block;
+    }
+    .top-text{
+        font-weight: 600;
+    }
+    .below-text{
+        font-size: 25px;
+        font-weight: 700;
+    }
+    .report_row {
+        text-align: center;
+    }
+</style>

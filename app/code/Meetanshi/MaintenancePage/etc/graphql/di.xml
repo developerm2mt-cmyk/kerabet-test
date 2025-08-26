@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\StoreGraphQl\Model\Resolver\Store\StoreConfigDataProvider">
+        <arguments>
+            <argument name="extendedConfigData">
+                <item name="maintenancepage_general_configuration_enable_disable" xsi:type="string">maintenancepage/general_configuration/enable_disable</item>
+                <item name="maintenancepage_general_configuration_whitelist_ips" xsi:type="string">maintenancepage/general_configuration/whitelist_ips</item>
+                <item name="maintenancepage_general_configuration_allowed_urls" xsi:type="string">maintenancepage/general_configuration/allowed_urls</item>
+                <item name="maintenancepage_general_configuration_redirect_to_page" xsi:type="string">maintenancepage/general_configuration/redirect_to_page</item>
+                <item name="maintenancepage_general_configuration_page_design" xsi:type="string">maintenancepage/general_configuration/page_design</item>
+                <item name="maintenancepage_layout_configuration_layout" xsi:type="string">maintenancepage/layout_configuration/layout</item>
+                <item name="maintenancepage_timer_configuration_enable_disable" xsi:type="string">maintenancepage/timer_configuration/enable_disable</item>
+                <item name="maintenancepage_timer_configuration_title" xsi:type="string">maintenancepage/timer_configuration/title</item>
+                <item name="maintenancepage_timer_configuration_title_color" xsi:type="string">maintenancepage/timer_configuration/title_color</item>
+                <item name="maintenancepage_timer_configuration_end_time" xsi:type="string">maintenancepage/timer_configuration/end_time</item>
+                <item name="maintenancepage_timer_configuration_disable_maintenance" xsi:type="string">maintenancepage/timer_configuration/disable_maintenance</item>
+                <item name="maintenancepage_logo_configuration_icon" xsi:type="string">maintenancepage/logo_configuration/icon</item>
+                <item name="maintenancepage_logo_configuration_icon_width" xsi:type="string">maintenancepage/logo_configuration/icon_width</item>
+                <item name="maintenancepage_logo_configuration_icon_height" xsi:type="string">maintenancepage/logo_configuration/icon_height</item>
+                <item name="maintenancepage_background_configuration_background_type" xsi:type="string">maintenancepage/background_configuration/background_type</item>
+                <item name="maintenancepage_background_configuration_bgimage" xsi:type="string">maintenancepage/background_configuration/bgimage</item>
+                <item name="maintenancepage_background_configuration_bgvideo" xsi:type="string">maintenancepage/background_configuration/bgvideo</item>
+                <item name="maintenancepage_background_configuration_background_overlayer" xsi:type="string">maintenancepage/background_configuration/background_overlayer</item>
+                <item name="maintenancepage_text_content_configuration_page_title" xsi:type="string">maintenancepage/text_content_configuration/page_title</item>
+                <item name="maintenancepage_text_content_configuration_page_desc" xsi:type="string">maintenancepage/text_content_configuration/page_desc</item>
+                <item name="maintenancepage_newsletter_configuration_enable_disable" xsi:type="string">maintenancepage/newsletter_configuration/enable_disable</item>
+                <item name="maintenancepage_newsletter_configuration_title" xsi:type="string">maintenancepage/newsletter_configuration/title</item>
+                <item name="maintenancepage_newsletter_configuration_title_color" xsi:type="string">maintenancepage/newsletter_configuration/title_color</item>
+                <item name="maintenancepage_social_configuration_enable_disable" xsi:type="string">maintenancepage/social_configuration/enable_disable</item>
+                <item name="maintenancepage_social_configuration_title" xsi:type="string">maintenancepage/social_configuration/title</item>
+                <item name="maintenancepage_social_configuration_title_color" xsi:type="string">maintenancepage/social_configuration/title_color</item>
+                <item name="maintenancepage_social_configuration_facebook_link" xsi:type="string">maintenancepage/social_configuration/facebook_link</item>
+                <item name="maintenancepage_social_configuration_google_link" xsi:type="string">maintenancepage/social_configuration/google_link</item>
+                <item name="maintenancepage_social_configuration_linkedin_link" xsi:type="string">maintenancepage/social_configuration/linkedin_link</item>
+                <item name="maintenancepage_social_configuration_twitter_link" xsi:type="string">maintenancepage/social_configuration/twitter_link</item>
+                <item name="maintenancepage_social_configuration_youtube_link" xsi:type="string">maintenancepage/social_configuration/youtube_link</item>
+                <item name="maintenancepage_social_configuration_instagram_link" xsi:type="string">maintenancepage/social_configuration/instagram_link</item>
+                <item name="maintenancepage_social_configuration_pinterest_link" xsi:type="string">maintenancepage/social_configuration/pinterest_link</item>
+                <item name="maintenancepage_footer_configuration_footer_text" xsi:type="string">maintenancepage/footer_configuration/footer_text</item>
+                <item name="maintenancepage_google_analytics_enable_disable" xsi:type="string">maintenancepage/google_analytics/enable_disable</item>
+                <item name="maintenancepage_google_analytics_tracking_id" xsi:type="string">maintenancepage/google_analytics/tracking_id</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

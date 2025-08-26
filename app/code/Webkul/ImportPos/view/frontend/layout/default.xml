@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- 
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ImportPos
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+<page xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <!-- <head>
+        <script src="Webkul_ImportPos::js/posmenu.js"/>
+    </head> -->
+    <body>
+        <referenceBlock name="top.links">
+            <block class="Magento\Customer\Block\Account\AuthorizationLink" name="myaccount-custom-info-link"
+                   before="myaccount-link">
+                <arguments>
+                    <argument name="template" xsi:type="string">Webkul_ImportPos::myaccount-top-link.phtml</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

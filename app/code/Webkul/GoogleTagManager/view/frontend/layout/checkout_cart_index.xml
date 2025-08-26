@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c)  Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Webkul\GoogleTagManager\Block\Cart\Totals" name="tag_manager_block_checkout" ifconfig="google_tag_manager/enchance_ecommerce/checkout" before="-" template="Webkul_GoogleTagManager::data_layer.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

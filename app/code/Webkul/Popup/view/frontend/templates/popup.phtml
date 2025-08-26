@@ -1,0 +1,118 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Popup
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+
+<script>
+    window.customConfig = {
+        customData: <?= /* @escapeNotVerified */ \Zend_Json::encode($block->getPopupData()); ?>,
+        facebookImage: "<?= /* @noEscape */ $block->getViewFileUrl('Webkul_Popup::images/social-icon/facebook.png');?>",
+        twitterImage: "<?= /* @noEscape */ $block->getViewFileUrl('Webkul_Popup::images/social-icon/twitter.png');?>",
+        instagramImage: "<?= /* @noEscape */ $block
+        ->getViewFileUrl('Webkul_Popup::images/social-icon/instagram.png');?>",
+        linkedinImage: "<?= /* @noEscape */ $block->getViewFileUrl('Webkul_Popup::images/social-icon/linkedin.png');?>",
+        youtubeImage: "<?= /* @noEscape */ $block->getViewFileUrl('Webkul_Popup::images/social-icon/youtube.png');?>",
+        sessionGroupId: "<?= /* @noEscape */ $block->getGroupId(); ?>"
+    }
+    if(window.customConfig.customData.popupInfo != undefined){
+        window.customConfig.customData.popupInfo.forEach(function(name) {
+            require(['jquery'], function($){ 
+            $(document).ready(function($) {
+            $('<div id="'+name.template_name.toLowerCase().replace(/\s/g, '_')+'"></div>').appendTo($('#popup-area'))
+            }); 
+            });
+        })
+    }
+</script>
+
+<div id="popup-component" data-bind="scope:'popup-component'">
+    <div id="popup-area"></div>
+    <script type="text/x-magento-init">
+    {
+        "#popup-component": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "popup-component": {
+                        "component": "Webkul_Popup/js/templatePopup",
+                        "setPopupDataUrl": "<?= $block->escapeUrl($block->getUrl('popup/savepopup')); ?>"
+                    }
+                }
+            }
+        }
+    }
+    </script>
+</div>
+<style>
+    .popup-footer-bottom{
+        display:none;
+    }
+    input[type=submit]{
+        width: auto !important;
+    }
+    form > .heading {
+        font-size: 26px;
+        margin-bottom: 0;
+        padding: 14px 0 0px 21px;
+    }
+    form > .description {
+        display: flex;
+        padding: 8px 22px;
+    }
+    .position-top-left > .modal-inner-wrap{
+        margin-top: 0;
+        margin-left: 0;
+    }
+    .position-left > .modal-inner-wrap{
+        top: 0;
+        right: unset;
+        left: 0;
+        bottom: 0;
+        height: fit-content;
+        margin: auto auto;
+        margin-left: 0;
+    }
+    .position-bottom-left > .modal-inner-wrap {
+        top: unset;
+        bottom:0;
+        margin-bottom: 0;
+        margin-left: 0;
+    }
+    .position-top-center > .modal-inner-wrap {
+        margin-top: 0;
+    }
+    .position-bottom-center > .modal-inner-wrap {
+        bottom:0;
+        left: 0;
+        right: 0;
+        top: unset;
+        margin-bottom: 0;
+    }
+    .position-top-right > .modal-inner-wrap{
+        margin-top: 0;
+        margin-right: 0;
+    }
+    .position-right > .modal-inner-wrap {
+        top: 0;
+        right: 0;
+        left: unset;
+        bottom: 0;
+        height: fit-content;
+        margin: auto auto;
+        margin-right: 0;
+    }
+    .position-bottom-right > .modal-inner-wrap{
+        top: unset;
+        left: unset;
+        right: 0;
+        bottom: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+    }
+</style>

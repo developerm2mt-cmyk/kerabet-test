@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Popup
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add 
+            id="Webkul_Popup::popups"
+            title="Popup"
+            translate="title"
+            module="Webkul_Popup"
+            dependsOnModule="Webkul_Popup"
+            sortOrder="10"
+            resource="Webkul_Popup::popups"
+        />
+        <add 
+            id="Webkul_Popup::popup"
+            title="Popup"
+            translate="title"
+            module="Webkul_Popup"
+            dependsOnModule="Webkul_Popup"
+            sortOrder="20"
+            resource="Webkul_Popup::popup"
+            parent="Webkul_Popup::popups"
+            action="popup/popup"
+        />
+        <add 
+            id="Webkul_Popup::popup_template"
+            title="Popup Template"
+            translate="title"
+            module="Webkul_Popup"
+            dependsOnModule="Webkul_Popup"
+            sortOrder="30"
+            resource="Webkul_Popup::popup_template"
+            parent="Webkul_Popup::popups"
+            action="popup/template"
+        />
+        <add 
+            id="Webkul_Popup::popup_data"
+            title="Popup Data"
+            translate="title"
+            module="Webkul_Popup"
+            dependsOnModule="Webkul_Popup"
+            sortOrder="40"
+            resource="Webkul_Popup::popup_data"
+            parent="Webkul_Popup::popups"
+            action="popup/data"
+        />
+    </menu>
+</config>

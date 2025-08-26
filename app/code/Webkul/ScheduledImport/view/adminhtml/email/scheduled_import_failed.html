@@ -1,0 +1,43 @@
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ScheduledImport
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<!--@subject {{trans "Scheduled Import Failed Log Report"}} @-->
+<!--@vars {
+"var store.frontend_name":"Store Name",
+"var trace":"Backtrace",
+"var dateAndTime":"Date & Time",
+"var entity":"Entity Type",
+"var fileName":"File Name",
+"var operationName":"Operation Name"
+} @-->
+
+<h2>{{trans "Scheduled Import Failed Log Report"}}</h2>
+
+<ul>
+    <li>
+        <strong>{{trans "Operation name: "}}</strong>{{var operationName}}<br />
+    </li>
+    <li>
+        <strong>{{trans "Type: "}}</strong>{{trans "Import"}}<br />
+    </li>
+    <li>
+        <strong>{{trans "File history path:"}}</strong><br />
+        {{var fileName}}
+    </li>
+    <li>
+        <strong>{{trans "Date & Time:"}}</strong><br />
+        {{var dateAndTime}}
+    </li>
+    <li>
+        <strong>{{trans "Log trace:"}}</strong><br />
+        {{var trace|raw}}
+    </li>
+</ul>

@@ -1,0 +1,28 @@
+Legend
+
++ Features
+- Bugs
+-------------------------------- Version 4.0.0 --------------------------------------
+
+	+	Compatible with Magento 2.4.x.
+	
+-------------------------------- Version 3.0.1 --------------------------------------
+
+	+	Enhanced Ecommerce tracking for Google Tag Manager Implemented.
+	+	CSP rules added.
+
+-------------------------------- Version 3.0.0 --------------------------------------
+
+	+	Wishlist issue fixed.
+
+-------------------------------- Version 2.1.0 --------------------------------------
+
+	+	Compatible with magento 2.3.*.
+
+-------------------------------- Version 2.0.1 --------------------------------------
+
+	+	Included Facebook Pixel module.
+
+-------------------------------- Version 2.0.0 --------------------------------------
+
+	+	Easily configure Google Tag Manager in your magento

@@ -1,0 +1,18 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c)  Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+<?php /** @var $block \Webkul\GoogleTagManager\Block\DataLayer **/ ?>
+<script type="text/javascript">
+    window.<?= $escaper->escapeHtml($block->getDataLayerName()) ?> = 
+    window.<?= $escaper->escapeHtml($block->getDataLayerName()) ?>
+        || [];
+    <?= /* @noEscape */ $block->getDataLayer(); ?>
+    
+</script>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Popup
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+ <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Webkul_Popup::popups" title="Popup Management" sortOrder="10">
+                    <resource id="Webkul_Popup::popup" title="Manage Popup" sortOrder="10">
+                        <resource id="Webkul_Popup::add_popup" title="Create" sortOrder="40" />
+                        <resource id="Webkul_Popup::popup_delete" title="Delete" sortOrder="50" />
+                        <resource id="Webkul_Popup::popup_data_delete" title="Mass Delete" sortOrder="60" />
+                        <resource id="Webkul_Popup::popup_data_enable" title="Mass Enable" sortOrder="70" />
+                        <resource id="Webkul_Popup::popup_data_disable" title="Mass Disable" sortOrder="80" />
+                    </resource>
+                    <resource id="Webkul_Popup::popup_template" title="Manage Popup Template" sortOrder="20">
+                        <resource id="Webkul_Popup::add_template" title="Create" sortOrder="40" />
+                        <resource id="Webkul_Popup::template_delete" title="Delete" sortOrder="50" />
+                        <resource id="Webkul_Popup::template_data_delete" title="Mass Delete" sortOrder="60" />
+                        <resource id="Webkul_Popup::template_data_enable" title="Mass Enable" sortOrder="70" />
+                        <resource id="Webkul_Popup::template_data_disable" title="Mass Disable" sortOrder="80" />
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Webkul_Popup::config_popup" title="Popup Configuration" sortOrder="60" />
+                        </resource>
+                    </resource>
+                </resource>
+
+            </resource>
+        </resources>
+    </acl>
+</config>

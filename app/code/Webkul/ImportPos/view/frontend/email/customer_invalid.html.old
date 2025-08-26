@@ -1,0 +1,27 @@
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ImportPos
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<!--@subject {{trans "Invalid Customer Details"}}  @-->
+
+{{template config_path="design/email/header_template"}}
+
+<body style="background:#F6F6F6; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:12px; margin:0; padding:0;">
+    <table cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr class="email-information">
+            <td>
+                <p>{{trans "Hi,"}}</p>
+                <p>{{trans "The customer could not be created because the information entered does not match the company data"}}</p>
+            </td>
+        </tr>
+    </table>
+</body>
+
+{{template config_path="design/email/footer_template"}}

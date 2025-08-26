@@ -1,0 +1,43 @@
+<div class="term-user field required">
+	<input type="checkbox" id="term-user" name="term-log" data-validate="{required:true}" />
+	<label for="term-user"><?php echo __('By continuing, you agree to our ') ?> <a id="btn-term" href="javascript:void(0)"><?php echo __('Conditions of Use.') ?></a>.</label>
+</div>
+
+<div id="popup-modal-term" style="display:none;">
+    <?php echo $block->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('term-conditions-login')->toHtml(); ?>
+</div>
+
+<script>
+    require(
+        [
+            'jquery',
+            'Magento_Ui/js/modal/modal'
+        ],
+        function(
+            $,
+            modal
+        ) {
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: $.mage.__('Conditions of Use.'),
+                modalClass: 'custom-modal-contact',
+                buttons: [{
+                    text: $.mage.__('Continue'),
+                    class: '',
+                    click: function () {
+                        this.closeModal();
+                    }
+                }]
+            };
+
+            var popup = modal(options, $('#popup-modal-term'));
+            
+			$("body").on('click', '#btn-term', function () {
+                $("#popup-modal-term").modal("openModal");
+            });
+
+        }
+    );
+</script>

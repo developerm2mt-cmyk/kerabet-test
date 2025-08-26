@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Google Tag Manager
+ *
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="www_gtm" type="host">www.googletagmanager.com</value>
+                <value id="tagmanager_google" type="host">tagmanager.google.com</value>
+                <value id="www_google_analytics" type="host">www.google-analytics.com</value>
+                <value id="ssl_google_analytics" type="host">ssl.google-analytics.com</value>
+                <value id="www_fbpixel" type="host">connect.facebook.net</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="www_gtm" type="host">www.googletagmanager.com</value>
+                <value id="ssl_gtatic" type="host">ssl.gstatic.com</value>
+                <value id="www_gstatic" type="host">www.gstatic.com</value>
+                <value id="www_google_analytics" type="host">www.google-analytics.com</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="tagmanager_google" type="host">tagmanager.google.com</value>
+                <value id="fonts_googleapis" type="host">fonts.googleapis.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,42 @@
+<div id="popup-modal-contact" style="display:none;">
+    <p><?php echo __('No está permitido utilizar esta opción. Por favor, contacte a su asesor comercial'); ?></p>
+</div>
+
+<script>
+    require(
+        [
+            'jquery',
+            'Magento_Ui/js/modal/modal'
+        ],
+        function(
+            $,
+            modal
+        ) {
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: 'Contáctenos',
+                modalClass: 'custom-modal-contact',
+                buttons: [{
+                    text: $.mage.__('Continue'),
+                    class: '',
+                    click: function () {
+                        this.closeModal();
+                    }
+                }]
+            };
+
+            var popup = modal(options, $('#popup-modal-contact'));
+            
+            $(".btn-contact-admin").attr("href", "javascript:void(0);")
+            
+			$("body").on('click', '.btn-contact-admin', function () {
+            	$(".fieldset.info .btn-contact-admin").prop('checked', false);
+				$(".payment-method-billing-address .btn-contact-admin").prop('checked', true);
+                $("#popup-modal-contact").modal("openModal");
+            });
+
+        }
+    );
+</script>

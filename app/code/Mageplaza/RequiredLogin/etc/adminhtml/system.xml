@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Mageplaza
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the mageplaza.com license that is
+ * available through the world-wide-web at this URL:
+ * https://www.mageplaza.com/LICENSE.txt
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to newer
+ * version in the future.
+ *
+ * @category    Mageplaza
+ * @package     Mageplaza_RequiredLogin
+ * @copyright   Copyright (c) Mageplaza (https://www.mageplaza.com/)
+ * @license     https://www.mageplaza.com/LICENSE.txt
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="mprequiredlogin" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Required Login</label>
+            <tab>mageplaza</tab>
+            <resource>Mageplaza_RequiredLogin::configuration</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Select Yes to enable this module</comment>
+                </field>
+                <field id="enabled_create_account" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Disable Create Account</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Select Yes to disable Create Account function.</comment>
+                </field>
+                <field id="login_message" translate="label comment" sortOrder="30" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>LogIn Message</label>
+                    <comment>This message appears when users access the required-login pages.</comment>
+                </field>
+            </group>
+            <group id="configuration" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Configuration</label>
+                <field id="apply_for" translate="label comment" type="multiselect" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Apply for</label>
+                    <source_model>Mageplaza\RequiredLogin\Model\Config\Source\ApplyFor</source_model>
+                </field>
+                <field id="apply_for_cms" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Apply for CMS Page</label>
+                    <source_model>Mageplaza\RequiredLogin\Model\Config\Source\Cms</source_model>
+                </field>
+                <field id="include_pages" translate="label" sortOrder="40" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Custom Page</label>
+                    <comment><![CDATA[
+                            <span>Required Login with the pages including strings as above.Separated by a line break.</span><br />
+                            <span>E.g: /women/ string requires login on all pages including /women/ such as:<br />/women/clothes/<br /> /sales/women/shirt/</span><br />
+                            <span>Support Regular expression</span>
+                        ]]>
+                    </comment>
+                </field>
+                <field id="exclude_pages" translate="label" sortOrder="50" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Exclude Custom Page</label>
+                    <comment><![CDATA[
+                            <span>Required Login with all pages excluding the page with strings as above. Separated by a line break.</span><br />
+                            <span>E.g: Do not require login with the pages including /men/ such as:<br />/men/top<br /> /men/top/t-shirt<br /> /clothes/men/</span><br />
+                            <span>Support Regular expression</span>
+                        ]]>
+                    </comment>
+                </field>
+                <field id="redirect_to" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Redirect To</label>
+                    <source_model>Mageplaza\RequiredLogin\Model\Config\Source\Redirect</source_model>
+                    <comment>Choose redirected page after customers login successfully</comment>
+                </field>
+                <field id="url" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Redirect Url</label>
+                    <validate>required-entry validate-url</validate>
+                    <depends>
+                        <field id="redirect_to">1</field>
+                    </depends>
+                </field>
+                <field id="apply_redirect" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Apply Redirect for</label>
+                    <source_model>Mageplaza\RequiredLogin\Model\Config\Source\ApplyRedirect</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

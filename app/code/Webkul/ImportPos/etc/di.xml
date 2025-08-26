@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- 
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_ImportPos
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Customer\Controller\Account\CreatePost">
+        <plugin name="beforeExecute" type="Webkul\ImportPos\Plugin\Account\CreatePost"/>
+    </type>
+
+    <preference for="Magento\Customer\Controller\Account\LoginPost"
+                type="Webkul\ImportPos\Controller\Account\LoginPost" />
+
+    <preference for="Sm\MegaMenu\Block\MegaMenu\View"
+                type="Webkul\ImportPos\Block\MegaMenu\View" />
+</config>

@@ -1,0 +1,28 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$viewModel = $block->getViewModel();
+$helper = $viewModel->getGtmHelper();
+$pixel_id = $helper->getPixelId();
+
+$categoryIds = $block->getProduct()->getCategoryIds();
+$categoryNames = $helper->getCategoryNames($categoryIds);
+if ($pixel_id && $helper->getConfigValue('product')): ?>
+    <script>
+        fbq('track', 'ViewContent', {
+            content_type: 'product',
+            content_name: '<?= /* @noEscape */ $block->getProduct()->getName() ?>',
+            content_ids: '<?= /* @noEscape */ $block->getProduct()->getSku() ?>',
+            value: '<?= /* @noEscape */ $block->getProduct()->getFinalPrice() ?>',
+            currency: '<?= /* @noEscape */ $helper->getStore()->getBaseCurrencyCode() ?>',
+            content_category: '<?= /* @noEscape */ $categoryNames ?>'
+        });
+    </script>
+<?php endif; ?>

@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Popup
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+ -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!--Popup general information table-->
+    <table name="wk_popup" resource="default" engine="innodb" comment="Webkul Popup general information Table">
+        <column xsi:type="int" name="entity_id" padding="11" unsigned="false" nullable="false" identity="true" comment="Popup Id" />
+        <column xsi:type="boolean" name="status" nullable="false" default="0" comment="Status"/>
+        <column xsi:type="varchar" name="popup_name" nullable="true" comment="Popup Name" />
+        <column xsi:type="varchar" name="customer_group" nullable="false" default="1" comment="Customer Group" />
+        <column xsi:type="timestamp" name="start_date" nullable="true" comment="Start Date" />
+        <column xsi:type="timestamp" name="end_date" nullable="true" comment="End Date"/>
+        <column xsi:type="boolean" name="layout_type" nullable="false" comment="Layout Type" />
+        <column xsi:type="boolean" name="display_device" nullable="false" default="0" comment="Display Device" />
+        <column xsi:type="boolean" name="pages" nullable="false" default="0" comment="Pages" />
+        <column xsi:type="varchar" name="specific_page_url" nullable="true" comment="Specific Page Url" />
+        <column xsi:type="varchar" name="category_combo_box" nullable="true" comment="Selected Category" />
+        <column xsi:type="boolean" name="popup_position" nullable="false" default="0" comment="Popup Position" />
+        <column xsi:type="varchar" name="popup_animation_entrence" nullable="false" default="0" comment="Popup Animation Entrence" />
+        <column xsi:type="varchar" name="popup_animation_exit" nullable="false" default="0" comment="Popup Animation Exit" />
+        <column xsi:type="boolean" name="popup_avail" nullable="false" default="0" comment="When popup will appear?" />
+        <column xsi:type="varchar" name="per_top_scroll"  nullable="true" comment="Percentage of Top Scroll"/>
+        <column xsi:type="varchar" name="match_class_css" nullable="true" comment="Match Class Css" />
+        <column xsi:type="varchar" name="match_id" nullable="true" comment="Match Id" />
+        <column xsi:type="boolean" name="frequency" nullable="false" default="0" comment="Frequency" />
+        <column xsi:type="boolean" name="close_popup" nullable="false" default="0" comment="Close Popup when click outside of box" />
+        <column xsi:type="boolean" name="close_popup_esc" nullable="false" default="0" comment="Close Popup on Esc Button" />
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Creation Time" />
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Update Time" />
+         <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+
+    <!--List of template table-->
+    <table name="wk_template_list" resource="default" engine="innodb" comment="Webkul Template List Table">
+        <column xsi:type="int" name="entity_id" padding="11" unsigned="false" nullable="false" identity="true" comment="Template List Id" />
+        <column xsi:type="boolean" name="status" nullable="false" default="0" comment="Status"/>
+        <column xsi:type="varchar" name="template_name" nullable="true" comment="Template Name" />
+        <column xsi:type="text" name="template_desc" nullable="true" comment="Template Description" />
+        <column xsi:type="text" name="template_html" nullable="true" comment="Template HTML" />
+        <column xsi:type="text" name="template_css" nullable="true" comment="Template CSS" />
+        <column xsi:type="boolean" name="field_status" nullable="false" default="0" comment="Template Field Status"/>
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Update Time" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id" />
+        </constraint>
+    </table>
+
+    <!--Layout Template Table-->
+    <table name="wk_layout_template" resource="default" engine="innodb" comment="Webkul Newsletter Template Table">
+        <column xsi:type="int" name="entity_id" padding="11" unsigned="false" nullable="false" identity="true" comment="Primary Id" />
+        <column xsi:type="int" name="popup_id" padding="11" unsigned="false" nullable="false" identity="false" comment="Popup Information Id" />
+        <column xsi:type="varchar" name="heading" nullable="true" comment="Heading" />
+        <column xsi:type="text" name="description" nullable="true" comment="Newsletter Description" />
+
+        <column xsi:type="varchar" name="submit_title" nullable="true" comment="SUbmit Button Title" />
+        <column xsi:type="varchar" name="offer_close_btn_color" nullable="true" comment="Offer Popup Template Close Button Color" />
+        <column xsi:type="varchar" name="yesNo_bg_img" nullable="true" comment="YesNo Popup Template Background Image" />
+        <column xsi:type="varchar" name="yes_url" nullable="false" comment="Popup Template Yes Button URL" />
+        <column xsi:type="varchar" name="yes_title" nullable="true" comment="Popup Template Yes Button Title" />
+        <column xsi:type="varchar" name="follow_bg_img" nullable="true" comment="Follow Us Popup Template Background Image" />
+        <column xsi:type="varchar" name="follow_facebook_url" nullable="false" comment="Follow Us Popup Template Facebook URL" />
+        <column xsi:type="varchar" name="follow_twitter_url" nullable="false" comment="Follow Us Popup Template Twitter URL" />
+        <column xsi:type="varchar" name="follow_instagram_url" nullable="false" comment="Follow Us Popup Template Instagram URL" />
+        <column xsi:type="varchar" name="follow_linkedin_url" nullable="false" comment="Follow Us Popup Template LinkedIn URL" />
+        <column xsi:type="varchar" name="follow_youtube_url" nullable="false" comment="Follow Us Popup Template Youtube URL" />
+        <column xsi:type="varchar" name="follow_other_title" nullable="true" comment="Follow Us Popup Template Other Title" />
+        <column xsi:type="varchar" name="follow_other_icon" nullable="true" comment="Follow Us Popup Template Other Icon" />
+        <column xsi:type="varchar" name="follow_other_url" nullable="true" comment="Follow Us Popup Template Other URL" />
+        <column xsi:type="varchar" name="video_url" nullable="false" comment="Video Popup Template Video URL" />
+        <column xsi:type="varchar" name="details_video_url" nullable="false" comment="Detail Video Popup Template Video URL" />
+        <column xsi:type="boolean" name="close_color_status" nullable="false" default="0" comment="Close Color Status" />
+        <column xsi:type="varchar" name="close_color" nullable="true" comment="Template Close Button Color" />
+        <column xsi:type="varchar" name="close_url" nullable="false" comment="Popup Template Cancel Button URL" />
+        <column xsi:type="varchar" name="close_title" nullable="true" comment="Popup Template Cancel Button Title" />
+        <column xsi:type="varchar" name="cookies_bg_img" nullable="true" comment="Cookies Popup Template Background Image" />
+        <column xsi:type="varchar" name="rate_site_like_img" nullable="true" comment="Rate Site Popup Template Like Image" />
+        <column xsi:type="varchar" name="rate_site_dislike_img" nullable="true" comment="Rate Site Popup Template Dislike Image" />
+
+        <column xsi:type="boolean" name="close_label_status" nullable="false" default="0" comment="Close Label Status" />
+        <column xsi:type="varchar" name="close_label_title" nullable="true" comment="Close Label Title" />
+        <column xsi:type="boolean" name="close_status" nullable="false" default="0" comment="Close Status" />
+        <column xsi:type="varchar" name="element_align" nullable="true" comment="Element Alignment" />
+        <column xsi:type="varchar" name="popup_type" nullable="true" comment="Popup Type" />
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Update Time" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id" />
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="ENTITY_ID" table="wk_layout_template" column="popup_id" referenceTable="wk_popup" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+
+    <!--Popup Report Table-->
+    <table name="wk_popup_report" resource="default" engine="innodb" comment="Webkul Popup Report Table">
+        <column xsi:type="int" name="entity_id" padding="11" unsigned="false" nullable="false" identity="true" comment="Report Id" />
+        <column xsi:type="int" name="popup_id" padding="11" unsigned="false" nullable="false" identity="false" comment="Popup Information Id" />
+        <column xsi:type="int" name="views" padding="11" unsigned="false" nullable="false" identity="false" comment="Toatal number of view's" />
+        <column xsi:type="int" name="clicks" padding="11" unsigned="false" nullable="false" identity="false" comment="Toatal number of clicks" />
+        <column xsi:type="int" name="ctr" padding="11" unsigned="false" nullable="false" identity="false" comment="Percentage of ctr" />
+        <column xsi:type="varchar" name="average_popup_view_duration" nullable="false" comment="Average Popup View Duration" />
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Update Time" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id" />
+        </constraint>
+    </table>
+
+    <table name="wk_popup_data_list" resource="default" engine="innodb" comment="Webkul Popup Group of Data">
+        <column xsi:type="int" name="entity_id" padding="11" unsigned="false" nullable="false" identity="true" comment="Data Primary Id" />
+        <column xsi:type="text" name="popup_data" nullable="true" comment="Popup Data" />
+        <column xsi:type="text" name="popup_form_name" nullable="true" comment="Popup Form Name" />
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Update Time" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id" />
+        </constraint>
+    </table>
+</schema>

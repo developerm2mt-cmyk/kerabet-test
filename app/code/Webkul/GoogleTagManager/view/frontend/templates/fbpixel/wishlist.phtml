@@ -1,0 +1,21 @@
+<?php
+/**
+ * Google Tag Manager
+ * @category  Webkul
+ * @package   Webkul_GoogleTagManager
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$helper = $block->getHelper();
+$pixel_id = $helper->getPixelId();
+$pixelWishlistData = $helper->getWishlistData();
+if ($pixel_id && $helper->getConfigValue('addtowishlist') && $pixelWishlistData && is_array($pixelWishlistData)):
+    $helper->unSetWishlistData();
+    ?>
+    <script>
+    var wishlistData = <?= /* @noEscape */ $block->getJsonHelper()->jsonEncode($pixelWishlistData); ?>;
+        fbq('track', 'AddToWishlist', wishlistData);
+    </script>
+<?php endif;

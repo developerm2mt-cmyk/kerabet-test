@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Mageplaza
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the mageplaza.com license that is
+ * available through the world-wide-web at this URL:
+ * https://www.mageplaza.com/LICENSE.txt
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to newer
+ * version in the future.
+ *
+ * @category    Mageplaza
+ * @package     Mageplaza_RequiredLogin
+ * @copyright   Copyright (c) Mageplaza (https://www.mageplaza.com/)
+ * @license     https://www.mageplaza.com/LICENSE.txt
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mprequiredlogin>
+            <general>
+                <enabled>1</enabled>
+                <enabled_create_account>0</enabled_create_account>
+                <login_message>This page requires login to access. Please login first.</login_message>
+            </general>
+            <configuration>
+                <apply_for>0</apply_for>
+                <apply_for_cms>0</apply_for_cms>
+                <redirect_to>4</redirect_to>
+                <apply_redirect>2</apply_redirect>
+            </configuration>
+        </mprequiredlogin>
+    </default>
+</config>

@@ -1,0 +1,153 @@
+"Save Popup","Save Popup"
+"Save Template","Save Template"
+"Popup Data","Popup Data"
+"Popup deleted","Popup deleted"
+"Popup does not exist","Popup does not exist"
+"Popup data no longer exist.","Popup data no longer exist."
+"Edit Popup","Edit Popup"
+"Add Popup","Add Popup"
+PopUp,PopUp
+"Popup has been successfully saved.","Popup has been successfully saved."
+"Template deleted","Template deleted"
+"This can't be delete. Please select another one.","This can't be delete. Please select another one."
+"Template data no longer exist.","Template data no longer exist."
+"Edit Template","Edit Template"
+"Add Template","Add Template"
+"Popup Template","Popup Template"
+"Template has been successfully saved.","Template has been successfully saved."
+No,No
+Yes,Yes
+"All Groups","All Groups"
+Website,Website
+Mobile,Mobile
+"Website and Mobile","Website and Mobile"
+None,None
+"Every URL Hit","Every URL Hit"
+"Once in Session","Once in Session"
+"In a Day","In a Day"
+"Only one time","Only one time"
+"All Pages","All Pages"
+"Selected Category","Selected Category"
+"Specific Page","Specific Page"
+BounceIn,BounceIn
+bounceIn,bounceIn
+BounceInDown,BounceInDown
+bounceInDown,bounceInDown
+BounceInLeft,BounceInLeft
+bounceInLeft,bounceInLeft
+BounceInRight,BounceInRight
+bounceInRight,bounceInRight
+BounceInUp,BounceInUp
+bounceInUp,bounceInUp
+BounceOut,BounceOut
+bounceOut,bounceOut
+BounceOutDown,BounceOutDown
+bounceOutDown,bounceOutDown
+BounceOutLeft,BounceOutLeft
+bounceOutLeft,bounceOutLeft
+BounceOutRight,BounceOutRight
+bounceOutRight,bounceOutRight
+BounceOutUp,BounceOutUp
+bounceOutUp,bounceOutUp
+"On scroll x% from the top?","On scroll x% from the top?"
+"On page load","On page load"
+"On Click Class Match","On Click Class Match"
+"On Click Id Match","On Click Id Match"
+"Top Left","Top Left"
+Left,Left
+"Bottom Left","Bottom Left"
+"Top Center","Top Center"
+Center,Center
+"Bottom Center","Bottom Center"
+"Top Right","Top Right"
+Right,Right
+"Bottom Right","Bottom Right"
+Disabled,Disabled
+Enabled,Enabled
+Edit,Edit
+Delete,Delete
+"Choose Popup Name","Choose Popup Name"
+"Select Template","Select Template"
+Newsletter,Newsletter
+"Login Popup","Login Popup"
+"Offer Popup/Image Popup","Offer Popup/Image Popup"
+"Yes/No Popup","Yes/No Popup"
+"Follow Us Popup","Follow Us Popup"
+"Video Popup","Video Popup"
+"Details Video Popup","Details Video Popup"
+"Cookies Popup","Cookies Popup"
+"Rate Site Popup","Rate Site Popup"
+"Rate Products Popup","Rate Products Popup"
+"Abandonment Cart Popup","Abandonment Cart Popup"
+Settings,Settings
+Heading,Heading
+Description,Description
+"Subscribe Button","Subscribe Button"
+"Close Label Button","Close Label Button"
+Enable,Enable
+Disable,Disable
+"Close Button","Close Button"
+"Element Align","Element Align"
+"Select Alignment","Select Alignment"
+"Login Button","Login Button"
+"Close Button Color","Close Button Color"
+"Background Image","Background Image"
+"Yes Button","Yes Button"
+"Cancel Button","Cancel Button"
+"Facebook Url","Facebook Url"
+"Twitter Url","Twitter Url"
+"Instagram Url","Instagram Url"
+"LinkedIn Url","LinkedIn Url"
+"Youtube Url","Youtube Url"
+"Other Url","Other Url"
+"Video URL","Video URL"
+"Short Description","Short Description"
+"Like Button","Like Button"
+"Dislike Button","Dislike Button"
+"Submit Button","Submit Button"
+"Checkout Button","Checkout Button"
+Popup,Popup
+ID,ID
+"Popup Name","Popup Name"
+"Popup Information","Popup Information"
+Information,Information
+Status,Status
+"Customer Group","Customer Group"
+"Start Date","Start Date"
+"End Date","End Date"
+"Choose Layout","Choose Layout"
+"Display Device","Display Device"
+Pages,Pages
+"Specific Page Url","Specific Page Url"
+"Category Combo Box","Category Combo Box"
+"Popup Position","Popup Position"
+"Popup Animation Entrance","Popup Animation Entrance"
+"Popup Animation Exit","Popup Animation Exit"
+"When popup will appear?","When popup will appear?"
+"Top Scroll Percentage","Top Scroll Percentage"
+"Match Class CSS","Match Class CSS"
+"Match Id","Match Id"
+Frequency,Frequency
+"Close Popup when click outside of box","Close Popup when click outside of box"
+"Close Popup on Esc Button","Close Popup on Esc Button"
+Layout,Layout
+Report,Report
+"News Information","News Information"
+Name,Name
+HTML,HTML
+CSS,CSS
+"Template Name","Template Name"
+"Report will helps you in conversion of your website.", "Report will helps you in conversion of your website."
+"Views","Views"
+"Clicks","Clicks"
+"Average Popup View Duration","Average Popup View Duration"
+"seconds","seconds"
+"Yes Button URL","Yes Button URL"
+"Yes Button Title","Yes Button Title"
+"Video URL","Video URL"
+"Close button URL","Close button URL"
+"Close button title","Close button title"
+"Add New Popup","Add New Popup"
+"Add New Template","Add New Template"
+"Choose Template","Choose Template"
+"Choose Popup Layout","Choose Popup Layout"

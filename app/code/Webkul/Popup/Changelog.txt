@@ -1,0 +1,24 @@
+Legend
+
++ Features
+- Bugs
+-------------------------------- Version 5.0.0 --------------------------------------
+
++   Compatible from Magento 2.4.x
++   Admin can create template for the popup
++   Admin can add HTML and CSS for popup template
++   Admin can create popup
++   Admin can allow popup according to customer group
++   Admin can choose specific template for popup
++   Admin can set duration for the popup by selecting start and end date
++   Admin can select popup position
++   Admin can set the popup for specified pages or all pages
++   Admin can set popup heading and description
++   Admin can enable/disable the close label with customised button
++   Admin can enable or disable close button
++   Admin can set the alignment for the popup element
++   Admin can check report of popup e.g. clicks and views
++   Admin can check popup data
++   Admin can add enterence and exit animation of popup
++   Admin can select different layout options for the popup
++   Admin can set when the popup should be appear

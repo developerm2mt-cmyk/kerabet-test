@@ -1,0 +1,22 @@
+{
+    "name": "webkul/googletagmanager",
+    "description": "Webkul GoogleTagManager For Magento2 Module",
+    "require": {
+        "magento/module-customer": "103.0.*",
+        "magento/module-sales": "103.0.*",
+        "magento/module-catalog": "104.0.*"
+    },
+    "type": "magento2-module",
+    "version": "4.0.0",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Webkul\\GoogleTagManager\\": ""
+        }
+    }
+}
